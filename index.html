@@ -7,15 +7,50 @@
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; line-height: 1.45; padding: 0 1rem; }
-    section { margin-top: 1.5rem; }
-    h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
-    ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17324a;
+      background: #eef4f7;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 1.25rem; }
+    main { width: min(100%, 54rem); margin: 0 auto; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 6vw, 2.35rem); line-height: 1.2; }
+    h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    p { margin: .5rem 0 1rem; }
+    ul { margin: .25rem 0 0; padding-left: 1.25rem; }
     button, textarea { font: inherit; }
-    textarea { width: 100%; min-height: 6rem; }
-    .error { color: #8a1f1f; }
-    .muted { color: #444; }
-    #qr { display: none; margin-top: 0.75rem; }
+    button { border: 0; border-radius: .55rem; padding: .7rem 1rem; background: #075985; color: #fff; font-weight: 650; cursor: pointer; }
+    button:hover { background: #06466a; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
+    textarea { width: 100%; min-height: 6rem; border: 1px solid #aebfc8; border-radius: .45rem; padding: .65rem; }
+    a { color: #075985; text-underline-offset: .15em; }
+    .muted { color: #445b6b; }
+    .error { color: #842626; }
+    #qr { display: none; margin-top: .75rem; }
+    #record > section, #signed-out {
+      margin-top: 1rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid #d3e0e7;
+      border-radius: .9rem;
+      background: #fff;
+      box-shadow: 0 5px 16px rgb(23 50 74 / 6%);
+    }
+    #record > section > section {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid #dce6eb;
+      border-radius: .7rem;
+      background: #f8fbfc;
+    }
+    #identity { margin-bottom: 0; font-size: 1.05rem; }
+    #record > p:last-child { margin: 1rem 0 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 30rem) {
+      body { padding: .75rem; }
+    }
   </style>
 </head>
 <body>
@@ -31,21 +66,33 @@
     </section>
 
     <section id="record" hidden>
-      <h2>Patient</h2>
-      <p id="identity"></p>
+      <section class="card-section">
+        <h2>Patient</h2>
+        <p id="identity"></p>
+      </section>
 
-      <h2>Problems</h2>
-      <ul id="problems"></ul>
-      <h2>Allergies</h2>
-      <ul id="allergies"></ul>
-      <h2>Medications</h2>
-      <ul id="medications"></ul>
-      <h2>Immunizations</h2>
-      <ul id="immunizations"></ul>
-      <h2>Results</h2>
-      <ul id="results"></ul>
+      <section class="card-section">
+        <h2>Problems</h2>
+        <ul id="problems"></ul>
+      </section>
+      <section class="card-section">
+        <h2>Allergies</h2>
+        <ul id="allergies"></ul>
+      </section>
+      <section class="card-section">
+        <h2>Medications</h2>
+        <ul id="medications"></ul>
+      </section>
+      <section class="card-section">
+        <h2>Immunizations</h2>
+        <ul id="immunizations"></ul>
+      </section>
+      <section class="card-section">
+        <h2>Results</h2>
+        <ul id="results"></ul>
+      </section>
 
-      <section>
+      <section class="card-section">
         <h2>SMART Health Link</h2>
         <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
         <p><button id="share" type="button">Create health link</button></p>
