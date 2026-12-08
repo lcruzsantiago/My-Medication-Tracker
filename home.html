@@ -16,14 +16,36 @@
     }
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; padding: 1.25rem; font-size: 1.125rem; }
-    main { width: min(100%, 54rem); margin: 0 auto; }
+    main { width: min(100%, 78rem); margin: 0 auto; }
     h1 { margin: 0 0 .35rem; font-size: clamp(2.025rem, 6.75vw, 2.64375rem); line-height: 1.2; overflow-wrap: anywhere; }
     h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
     p { margin: .5rem 0 1rem; }
     .eyebrow { margin: 0 0 .35rem; color: #445b6b; font-size: 1.0125rem; font-weight: 650; }
     .card { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #d3e0e7; border-radius: .9rem; background: #fff; box-shadow: 0 5px 16px rgb(23 50 74 / 6%); }
     .medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-    .medications li { font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    #medication-columns { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    #medication-columns > .card { margin-top: 1rem; min-width: 0; }
+    .medications li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    .medication-entry { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+    .medication-choice { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+    .medication-choice:hover { color: #075985; }
+    .medication-choice:focus-visible, .frequency-select:focus-visible, .checklist-label input:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
+    .frequency-picker { display: flex; align-items: center; gap: .35rem; padding: .35rem .5rem; border: 1px solid #c5d5dd; border-radius: .5rem; background: #fff; font-size: 1rem; }
+    .frequency-picker select { max-width: 9rem; font: inherit; }
+    .scheduled-medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+    .scheduled-medications li { padding: .75rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); line-height: 1.25; cursor: pointer; }
+    .checklist-label input { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin: .12em 0 0; accent-color: #075985; }
+    .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1rem; }
+    .schedule-empty { margin: 0; }
+    .schedule-complete { border-left-color: #287044; background: #eff8f1; }
+    @media (min-width: 60rem) {
+      #medication-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 34rem) {
+      .medications li { grid-template-columns: 1fr; }
+      .frequency-picker { justify-self: start; }
+    }
     .status { margin: .75rem 0 0; padding: .75rem 1rem; border-left: 4px solid #526c7a; background: #f1f6f8; }
     .error { border-left-color: #842626; background: #fff2f0; color: #5b1717; }
     a { color: #075985; text-underline-offset: .15em; }
@@ -39,13 +61,29 @@
     <p class="eyebrow">SMART Patient App</p>
     <h1 id="patient-name">Your home</h1>
 
-    <section class="card" aria-labelledby="medications-title">
-      <h2 id="medications-title">Medications</h2>
-      <p id="medication-loading" class="status" role="status">Loading your current medications…</p>
-      <p id="medication-error" class="status error" role="alert" hidden></p>
-      <p id="medication-empty" class="status" hidden>No current medications were found.</p>
-      <ul id="medication-list" class="medications" hidden></ul>
-    </section>
+    <div id="medication-columns">
+      <section class="card" aria-labelledby="medications-title">
+        <h2 id="medications-title">Medications</h2>
+        <p id="medication-loading" class="status" role="status">Loading your current medications…</p>
+        <p id="medication-error" class="status error" role="alert" hidden></p>
+        <p id="medication-empty" class="status" hidden>No current medications were found.</p>
+        <ul id="medication-list" class="medications" hidden></ul>
+      </section>
+
+      <section class="card" aria-labelledby="daily-title">
+        <h2 id="daily-title">Daily Medications</h2>
+        <p id="daily-empty" class="schedule-empty">Choose Daily from a medication's schedule menu to add it here.</p>
+        <ul id="daily-list" class="scheduled-medications" hidden></ul>
+        <p id="daily-complete" class="status schedule-complete" role="status" hidden>All medications for today have been completed.</p>
+      </section>
+
+      <section class="card" aria-labelledby="weekly-title">
+        <h2 id="weekly-title">Weekly Medications</h2>
+        <p id="weekly-empty" class="schedule-empty">Choose Weekly from a medication's schedule menu to add it here.</p>
+        <ul id="weekly-list" class="scheduled-medications" hidden></ul>
+        <p id="weekly-complete" class="status schedule-complete" role="status" hidden>All medications for this week have been completed.</p>
+      </section>
+    </div>
 
     <section class="card" aria-labelledby="summary-title">
       <h2 id="summary-title">Your health summary</h2>
@@ -57,12 +95,21 @@
     <p id="patient-error" class="status error" role="alert" hidden></p>
   </main>
   <script>
+    var currentMedications = [];
+    var scheduleStorageKey = "";
+    var medicationSchedule = {
+      assignments: Object.create(null),
+      dailyTaken: Object.create(null),
+      weeklyTaken: Object.create(null)
+    };
+
     // Completes the existing SMART session, reads Patient.name, and starts the current medication search.
     // The student sees their name at the top, then the Medications section.
     FHIR.oauth2.ready()
       .then(function (client) {
         return client.patient.read().then(function (patient) {
           showPatientName(patient);
+          loadMedicationSchedule(client.patient.id || patient.id);
           return loadCurrentMedications(client, patient);
         });
       })
@@ -75,6 +122,39 @@
       sessionStorage.clear();
       location.href = "./";
     });
+
+    document.getElementById("medication-list").addEventListener("click", function (event) {
+      var button = event.target.closest(".medication-choice");
+      if (!button) return;
+      var item = button.closest("li");
+      var picker = item.querySelector(".frequency-picker");
+      picker.hidden = !picker.hidden;
+      button.setAttribute("aria-expanded", String(!picker.hidden));
+      if (!picker.hidden) {
+        var select = picker.querySelector("select");
+        select.focus();
+        select.click();
+      }
+    });
+
+    document.getElementById("medication-list").addEventListener("change", function (event) {
+      var select = event.target;
+      if (!select.matches(".frequency-select")) return;
+      var item = select.closest("li");
+      var medicationId = item.getAttribute("data-medication-id");
+      if (select.value === "daily" || select.value === "weekly") {
+        medicationSchedule.assignments[medicationId] = select.value;
+      } else {
+        delete medicationSchedule.assignments[medicationId];
+      }
+      saveMedicationSchedule();
+      item.querySelector(".frequency-picker").hidden = true;
+      item.querySelector(".medication-choice").setAttribute("aria-expanded", "false");
+      renderScheduledLists();
+    });
+
+    document.getElementById("daily-list").addEventListener("change", handleScheduleCheck);
+    document.getElementById("weekly-list").addEventListener("change", handleScheduleCheck);
 
     // Displays the signed-in patient's Patient.name list without assuming given names exist.
     // The student sees the patient name above their medications, or a clear missing-name label.
@@ -117,18 +197,222 @@
     // The student sees a readable list or a message when no current medications are returned.
     function showMedications(requests) {
       document.getElementById("medication-loading").hidden = true;
-      var current = requests.filter(function (request) { return request.status === "active"; });
+      currentMedications = requests.filter(function (request) { return request.status === "active"; });
       var list = document.getElementById("medication-list");
-      if (!current.length) {
+      list.textContent = "";
+      if (!currentMedications.length) {
         document.getElementById("medication-empty").hidden = false;
+        renderScheduledLists();
         return;
       }
-      current.forEach(function (request) {
+      currentMedications.forEach(function (request, index) {
         var item = document.createElement("li");
-        item.textContent = medicationName(request);
+        item.setAttribute("data-medication-id", medicationIdentifier(request, index));
+        item.appendChild(createFrequencyPicker(request, index));
         list.appendChild(item);
       });
       list.hidden = false;
+      renderScheduledLists();
+    }
+
+    // Loads this patient's schedule choices and check dates from this browser's local storage.
+    // It reads no FHIR resource; the student sees their prior Daily and Weekly lists on return.
+    function loadMedicationSchedule(patientId) {
+      scheduleStorageKey = patientId ? "smartAppMedicationSchedule:" + patientId : "";
+      if (!scheduleStorageKey) return;
+      try {
+        var saved = JSON.parse(localStorage.getItem(scheduleStorageKey) || "{}");
+        medicationSchedule = {
+          assignments: Object.assign(Object.create(null), saved.assignments || {}),
+          dailyTaken: Object.assign(Object.create(null), saved.dailyTaken || {}),
+          weeklyTaken: Object.assign(Object.create(null), saved.weeklyTaken || {})
+        };
+      } catch (error) {
+        medicationSchedule = {
+          assignments: Object.create(null),
+          dailyTaken: Object.create(null),
+          weeklyTaken: Object.create(null)
+        };
+      }
+    }
+
+    // Saves frequency choices and completion dates in this browser for the signed-in patient.
+    // It sends nothing to FHIR; the student keeps the checklist on this device.
+    function saveMedicationSchedule() {
+      if (!scheduleStorageKey) return;
+      try {
+        localStorage.setItem(scheduleStorageKey, JSON.stringify(medicationSchedule));
+      } catch (error) {
+        // Keep the current checklist usable for this page view if storage is unavailable.
+      }
+    }
+
+    // Builds the small side menu for a medication from its name and saved frequency.
+    // The student sees a Daily or Weekly choice next to the medication box.
+    function createFrequencyPicker(request, index) {
+      var medicationId = medicationIdentifier(request, index);
+      var name = medicationName(request);
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "medication-choice";
+      button.textContent = name;
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", "frequency-menu-" + index);
+
+      var picker = document.createElement("label");
+      picker.className = "frequency-picker";
+      picker.id = "frequency-menu-" + index;
+      picker.hidden = true;
+      var label = document.createElement("span");
+      label.textContent = "Schedule";
+      var select = document.createElement("select");
+      select.className = "frequency-select";
+      select.setAttribute("aria-label", "Choose Daily or Weekly for " + name);
+      var prompt = document.createElement("option");
+      prompt.value = "";
+      prompt.textContent = "Choose";
+      select.appendChild(prompt);
+      [["daily", "Daily"], ["weekly", "Weekly"]].forEach(function (choice) {
+        var option = document.createElement("option");
+        option.value = choice[0];
+        option.textContent = choice[1];
+        select.appendChild(option);
+      });
+      select.value = medicationSchedule.assignments[medicationId] || "";
+      picker.appendChild(label);
+      picker.appendChild(select);
+      return (function () {
+        var wrapper = document.createElement("div");
+        wrapper.className = "medication-entry";
+        wrapper.appendChild(button);
+        wrapper.appendChild(picker);
+        return wrapper;
+      })();
+    }
+
+    // Uses a FHIR MedicationRequest id to keep each medication's schedule separate.
+    // The student sees each current medication as its own selectable box.
+    function medicationIdentifier(request, index) {
+      return request.id || medicationName(request) + "-" + index;
+    }
+
+    // Renders the scheduled medication boxes, check marks, taken dates, and completion messages.
+    // It reads the saved frequency and completion fields; the student sees progress for today and this week.
+    function renderScheduledLists() {
+      renderScheduleList("daily", "daily-list", "daily-empty", "daily-complete");
+      renderScheduleList("weekly", "weekly-list", "weekly-empty", "weekly-complete");
+    }
+
+    // Renders the medications assigned to one schedule and checks their saved date or week.
+    // The student sees a checkbox for each medication and a date after marking it taken.
+    function renderScheduleList(frequency, listId, emptyId, completeId) {
+      var list = document.getElementById(listId);
+      var empty = document.getElementById(emptyId);
+      var complete = document.getElementById(completeId);
+      list.textContent = "";
+      var assigned = currentMedications.filter(function (request, index) {
+        return medicationSchedule.assignments[medicationIdentifier(request, index)] === frequency;
+      });
+      empty.hidden = assigned.length > 0;
+      list.hidden = assigned.length === 0;
+
+      var today = localDateKey(new Date());
+      var week = currentWeekKey();
+      var allDone = assigned.length > 0;
+      assigned.forEach(function (request) {
+        var index = currentMedications.indexOf(request);
+        var medicationId = medicationIdentifier(request, index);
+        var record = frequency === "daily"
+          ? medicationSchedule.dailyTaken[medicationId]
+          : medicationSchedule.weeklyTaken[medicationId];
+        var checked = frequency === "daily"
+          ? record === today
+          : Boolean(record && record.week === week);
+        if (!checked) allDone = false;
+
+        var item = document.createElement("li");
+        var label = document.createElement("label");
+        label.className = "checklist-label";
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "schedule-checkbox";
+        checkbox.checked = checked;
+        checkbox.setAttribute("data-medication-id", medicationId);
+        checkbox.setAttribute("data-frequency", frequency);
+        checkbox.setAttribute("aria-label", "Mark " + medicationName(request) + " as taken");
+        var name = document.createElement("span");
+        name.textContent = medicationName(request);
+        label.appendChild(checkbox);
+        label.appendChild(name);
+        item.appendChild(label);
+
+        var takenDate = frequency === "daily" ? record : record && record.date;
+        if (checked && takenDate) {
+          var time = document.createElement("time");
+          time.className = "taken-date";
+          time.dateTime = takenDate;
+          time.textContent = "Taken: " + formatScheduleDate(takenDate);
+          item.appendChild(time);
+        }
+        list.appendChild(item);
+      });
+      complete.hidden = !allDone;
+    }
+
+    // Records or clears the check mark for the current day or week.
+    // It reads the checkbox frequency and stores the date so the student sees when it was checked.
+    function handleScheduleCheck(event) {
+      var checkbox = event.target;
+      if (!checkbox.matches(".schedule-checkbox")) return;
+      var medicationId = checkbox.getAttribute("data-medication-id");
+      var frequency = checkbox.getAttribute("data-frequency");
+      if (frequency === "daily") {
+        if (checkbox.checked) {
+          medicationSchedule.dailyTaken[medicationId] = localDateKey(new Date());
+        } else {
+          delete medicationSchedule.dailyTaken[medicationId];
+        }
+      } else if (frequency === "weekly") {
+        if (checkbox.checked) {
+          medicationSchedule.weeklyTaken[medicationId] = {
+            week: currentWeekKey(),
+            date: localDateKey(new Date())
+          };
+        } else {
+          delete medicationSchedule.weeklyTaken[medicationId];
+        }
+      }
+      saveMedicationSchedule();
+      renderScheduledLists();
+    }
+
+    // Formats today's local calendar date for the Daily checklist.
+    // The student sees a fresh Daily check list on each new date.
+    function localDateKey(date) {
+      return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0")
+        + "-" + String(date.getDate()).padStart(2, "0");
+    }
+
+    // Calculates the current ISO week for the Weekly checklist.
+    // The student sees Weekly checks reset when a new calendar week begins.
+    function currentWeekKey() {
+      var now = new Date();
+      var thursday = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      var weekday = (thursday.getUTCDay() + 6) % 7;
+      thursday.setUTCDate(thursday.getUTCDate() - weekday + 3);
+      var year = thursday.getUTCFullYear();
+      var januaryFourth = new Date(Date.UTC(year, 0, 4));
+      var firstMonday = new Date(Date.UTC(year, 0, 4 - ((januaryFourth.getUTCDay() + 6) % 7)));
+      var weekNumber = Math.round((thursday.getTime() - firstMonday.getTime()) / 604800000) + 1;
+      return year + "-W" + String(weekNumber).padStart(2, "0");
+    }
+
+    // Formats the locally saved taken date for display.
+    // The student sees the date next to a checked medication.
+    function formatScheduleDate(value) {
+      var parts = value.split("-").map(Number);
+      var date = new Date(parts[0], parts[1] - 1, parts[2]);
+      return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
     }
 
     // Reads MedicationRequest.medicationCodeableConcept or medicationReference display text.
