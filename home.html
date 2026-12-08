@@ -15,28 +15,28 @@
       line-height: 1.55;
     }
     * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 1.25rem; font-size: 1.125rem; }
+    body { min-height: 100vh; margin: 0; padding: 1.25rem; font-size: 1.1953125rem; }
     main { width: min(100%, 78rem); margin: 0 auto; }
-    h1 { margin: 0 0 .35rem; font-size: clamp(2.025rem, 6.75vw, 2.64375rem); line-height: 1.2; overflow-wrap: anywhere; }
-    h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(2.1515625rem, 7.171875vw, 2.808984375rem); line-height: 1.2; overflow-wrap: anywhere; }
+    h2 { margin: 0 0 .65rem; font-size: 1.434375rem; }
     p { margin: .5rem 0 1rem; }
-    .eyebrow { margin: 0 0 .35rem; color: #445b6b; font-size: 1.0125rem; font-weight: 650; }
+    .eyebrow { margin: 0 0 .35rem; color: #445b6b; font-size: 1.07578125rem; font-weight: 650; }
     .card { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #d3e0e7; border-radius: .9rem; background: #fff; box-shadow: 0 5px 16px rgb(23 50 74 / 6%); }
     .medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
     #medication-columns { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     #medication-columns > .card { margin-top: 1rem; min-width: 0; }
-    .medications li { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    .medications li { display: flex; align-items: center; gap: .5rem; font-size: 1.328125rem; padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
     .medication-entry { display: flex; align-items: center; gap: .5rem; min-width: 0; }
     .medication-choice { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
     .medication-choice:hover { color: #075985; }
     .medication-choice:focus-visible, .frequency-select:focus-visible, .checklist-label input:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
-    .frequency-picker { display: flex; align-items: center; gap: .35rem; padding: .35rem .5rem; border: 1px solid #c5d5dd; border-radius: .5rem; background: #fff; font-size: 1rem; }
+    .frequency-picker { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .35rem .5rem; border: 1px solid #c5d5dd; border-radius: .5rem; background: #fff; font-size: 1.0625rem; }
     .frequency-picker select { max-width: 9rem; font: inherit; }
     .scheduled-medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
     .scheduled-medications li { padding: .75rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
-    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.25rem; line-height: 1.25; cursor: pointer; }
+    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.328125rem; line-height: 1.25; cursor: pointer; }
     .checklist-label input { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin: .12em 0 0; accent-color: #075985; }
-    .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1rem; }
+    .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1.0625rem; }
     .schedule-edit-choice { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
     .schedule-edit-choice:focus-visible, .edit-schedule-toggle:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
     .edit-schedule-toggle { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; font-weight: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
