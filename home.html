@@ -25,7 +25,7 @@
     .medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
     #medication-columns { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     #medication-columns > .card { margin-top: 1rem; min-width: 0; }
-    .medications li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    .medications li { display: flex; align-items: center; gap: .5rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
     .medication-entry { display: flex; align-items: center; gap: .5rem; min-width: 0; }
     .medication-choice { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
     .medication-choice:hover { color: #075985; }
@@ -43,8 +43,8 @@
       #medication-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 34rem) {
-      .medications li { grid-template-columns: 1fr; }
-      .frequency-picker { justify-self: start; }
+      .medication-entry { flex-wrap: wrap; }
+      .frequency-picker { align-self: flex-start; }
     }
     .status { margin: .75rem 0 0; padding: .75rem 1rem; border-left: 4px solid #526c7a; background: #f1f6f8; }
     .error { border-left-color: #842626; background: #fff2f0; color: #5b1717; }
