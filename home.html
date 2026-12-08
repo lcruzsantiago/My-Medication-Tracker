@@ -25,7 +25,7 @@
     .medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
     #medication-columns { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     #medication-columns > .card { margin-top: 1rem; min-width: 0; }
-    .medications li { display: flex; align-items: center; gap: .5rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
+    .medications li { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
     .medication-entry { display: flex; align-items: center; gap: .5rem; min-width: 0; }
     .medication-choice { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
     .medication-choice:hover { color: #075985; }
@@ -34,9 +34,12 @@
     .frequency-picker select { max-width: 9rem; font: inherit; }
     .scheduled-medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
     .scheduled-medications li { padding: .75rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
-    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: clamp(1.8225rem, 6.075vw, 2.379375rem); line-height: 1.25; cursor: pointer; }
+    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.25rem; line-height: 1.25; cursor: pointer; }
     .checklist-label input { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin: .12em 0 0; accent-color: #075985; }
     .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1rem; }
+    .schedule-edit-choice { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+    .schedule-edit-choice:focus-visible, .edit-schedule-toggle:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
+    .edit-schedule-toggle { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; font-weight: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
     .schedule-empty { margin: 0; }
     .schedule-complete { border-left-color: #287044; background: #eff8f1; }
     @media (min-width: 60rem) {
@@ -85,6 +88,11 @@
       </section>
     </div>
 
+    <section class="card" id="edit-schedule" aria-labelledby="edit-schedule-title">
+      <h2 id="edit-schedule-title"><button id="edit-schedule-toggle" class="edit-schedule-toggle" type="button" aria-expanded="false" aria-controls="edit-schedule-instructions">Edit Medication Schedule</button></h2>
+      <p id="edit-schedule-instructions" hidden>Click any medication in the Daily or Weekly list to remove it from that schedule and return it to the Medications list. Click Edit Medication Schedule again when you are finished.</p>
+    </section>
+
     <section class="card" aria-labelledby="summary-title">
       <h2 id="summary-title">Your health summary</h2>
       <p>Open your existing summary page to view the rest of your patient record.</p>
@@ -97,6 +105,7 @@
   <script>
     var currentMedications = [];
     var scheduleStorageKey = "";
+    var editingSchedule = false;
     var medicationSchedule = {
       assignments: Object.create(null),
       dailyTaken: Object.create(null),
@@ -155,6 +164,14 @@
 
     document.getElementById("daily-list").addEventListener("change", handleScheduleCheck);
     document.getElementById("weekly-list").addEventListener("change", handleScheduleCheck);
+    document.getElementById("daily-list").addEventListener("click", handleScheduleEdit);
+    document.getElementById("weekly-list").addEventListener("click", handleScheduleEdit);
+    document.getElementById("edit-schedule-toggle").addEventListener("click", function (event) {
+      editingSchedule = !editingSchedule;
+      event.currentTarget.setAttribute("aria-expanded", String(editingSchedule));
+      document.getElementById("edit-schedule-instructions").hidden = !editingSchedule;
+      renderScheduledLists();
+    });
 
     // Displays the signed-in patient's Patient.name list without assuming given names exist.
     // The student sees the patient name above their medications, or a clear missing-name label.
@@ -331,20 +348,29 @@
         if (!checked) allDone = false;
 
         var item = document.createElement("li");
-        var label = document.createElement("label");
-        label.className = "checklist-label";
-        var checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.className = "schedule-checkbox";
-        checkbox.checked = checked;
-        checkbox.setAttribute("data-medication-id", medicationId);
-        checkbox.setAttribute("data-frequency", frequency);
-        checkbox.setAttribute("aria-label", "Mark " + medicationName(request) + " as taken");
-        var name = document.createElement("span");
-        name.textContent = medicationName(request);
-        label.appendChild(checkbox);
-        label.appendChild(name);
-        item.appendChild(label);
+        if (editingSchedule) {
+          var editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "schedule-edit-choice";
+          editButton.setAttribute("data-medication-id", medicationId);
+          editButton.textContent = medicationName(request);
+          item.appendChild(editButton);
+        } else {
+          var label = document.createElement("label");
+          label.className = "checklist-label";
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "schedule-checkbox";
+          checkbox.checked = checked;
+          checkbox.setAttribute("data-medication-id", medicationId);
+          checkbox.setAttribute("data-frequency", frequency);
+          checkbox.setAttribute("aria-label", "Mark " + medicationName(request) + " as taken");
+          var name = document.createElement("span");
+          name.textContent = medicationName(request);
+          label.appendChild(checkbox);
+          label.appendChild(name);
+          item.appendChild(label);
+        }
 
         var takenDate = frequency === "daily" ? record : record && record.date;
         if (checked && takenDate) {
@@ -356,7 +382,21 @@
         }
         list.appendChild(item);
       });
-      complete.hidden = !allDone;
+      complete.hidden = editingSchedule || !allDone;
+    }
+
+    // Removes a medication from its Daily or Weekly assignment when Edit Medication Schedule is active.
+    // It reads the selected medication id and returns the medication to the main list without changing FHIR data.
+    function handleScheduleEdit(event) {
+      if (!editingSchedule) return;
+      var button = event.target.closest(".schedule-edit-choice");
+      if (!button) return;
+      var medicationId = button.getAttribute("data-medication-id");
+      delete medicationSchedule.assignments[medicationId];
+      delete medicationSchedule.dailyTaken[medicationId];
+      delete medicationSchedule.weeklyTaken[medicationId];
+      saveMedicationSchedule();
+      showMedications(currentMedications);
     }
 
     // Records or clears the check mark for the current day or week.
