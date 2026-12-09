@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; padding: 0.25rem; font-size: 1.7953125rem; }
     main { width: min(100%, 54rem); margin: 0 auto; }
-    h1 { margin: 0 0 .5rem; font-size: clamp(2.7515625rem, 7.171875vw, 2.808984375rem); line-height: 1.2; }
+    h1 { margin: 0 0 .05rem; font-size: clamp(2.7515625rem, 7.171875vw, 2.808984375rem); line-height: 1.2; }
     h2 { margin: 0 0 .5rem; font-size: 1.974609375rem; }
     p { margin: .5rem 0 1rem; }
     ul { margin: .25rem 0 0; padding-left: 1.25rem; }
@@ -60,15 +60,22 @@
       border-radius: .7rem;
       background: #f8fbfc;
     }
-    #signed-out:not([hidden]) {
+    body:has(#signed-out:not([hidden])) main {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: min(54rem, calc(100vw - 2rem));
       max-height: calc(100vh - 2rem);
-      margin: 0;
       overflow-y: auto;
+    }
+    #signed-out:not([hidden]) {
+      position: static;
+      transform: none;
+      width: auto;
+      max-height: none;
+      margin: 0;
+      overflow: visible;
     }
 
     #identity { margin-bottom: 0; font-size: 1.255078125rem; }
