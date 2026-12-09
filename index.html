@@ -59,6 +59,17 @@
       border-radius: .7rem;
       background: #f8fbfc;
     }
+    #signed-out:not([hidden]) {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(54rem, calc(100vw - 2rem));
+      max-height: calc(100vh - 2rem);
+      margin: 0;
+      overflow-y: auto;
+    }
+
     #identity { margin-bottom: 0; font-size: 1.255078125rem; }
     #record > p:last-child { margin: 1rem 0 0; }
     [hidden] { display: none !important; }
