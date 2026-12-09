@@ -30,8 +30,20 @@
     .muted { color: #445b6b; }
     .error { color: #842626; }
     #qr { display: none; margin-top: .75rem; }
-    #signed-out > p { font-size: 1.1em; }
-    #signed-out li a[href="./launch.html"] { font-size: 1.1em; }
+    #signed-out > p { font-size: 1.1em; text-align: center; }
+    #signed-out ul { list-style: none; padding-left: 0; text-align: center; }
+    #signed-out li a[href="./launch.html"] {
+      display: inline-block;
+      margin-top: .5rem;
+      padding: .65rem 1.1rem;
+      border-radius: .55rem;
+      background: #075985;
+      color: #fff;
+      font-size: 1.1em;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    #signed-out li a[href="./launch.html"]:hover { background: #06466a; }
     #record > section, #signed-out {
       margin-top: 1rem;
       padding: clamp(1rem, 4vw, 1.5rem);
