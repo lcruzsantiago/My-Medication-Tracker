@@ -11,14 +11,44 @@
       color-scheme: light;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #17324a;
-      background: #eef4f7;
+      background: linear-gradient(135deg, #ffffff 0%, #f5faff 48%, #d9eefb 100%);
+      background-attachment: fixed;
       line-height: 1.55;
     }
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; padding: 1.25rem; font-size: 1.434375rem; }
     main { width: min(100%, 78rem); margin: 0 auto; }
+    .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .page-heading h1 { min-width: 0; }
+    #current-date { flex: 0 0 auto; margin-top: .35rem; color: #445b6b; font-weight: 650; text-align: right; }
+    .calendar-toggle { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #075985; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+    .calendar-toggle:hover, .calendar-year-button:hover { background: #06466a; }
+    .calendar-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: .75rem 0; }
+    .calendar-controls h3 { margin: 0; font-size: 1.2em; }
+    .calendar-year-button { padding: .45rem .65rem; border: 0; border-radius: .45rem; background: #075985; color: #fff; font: inherit; cursor: pointer; }
+    .calendar-legend { margin: .75rem 0; font-size: .9em; }
+    .year-calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .calendar-month { min-width: 0; padding: .5rem; border: 1px solid #d3e0e7; border-radius: .6rem; background: #fff; }
+    .calendar-month h4 { margin: 0 0 .35rem; font-size: .95em; text-align: center; }
+    .calendar-weekdays, .calendar-week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .calendar-weekdays { margin-bottom: 2px; color: #445b6b; font-size: .68em; font-weight: 650; text-align: center; }
+    .calendar-week-row { margin-bottom: 2px; border-radius: .25rem; background: #e5f5ee; }
+    .calendar-week-row.week-complete { background: #c2e7d2; }
+    .calendar-day, .calendar-blank { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border: 1px solid transparent; border-radius: .2rem; font: inherit; font-size: .68em; }
+    .calendar-day { padding: 0; background: transparent; color: #17324a; cursor: pointer; }
+    .calendar-day:hover { border-color: #075985; }
+    .calendar-day.day-complete { background: #f6a84d; color: #3d240a; font-weight: 700; }
+    .calendar-day.today { border-color: #17324a; }
+    .calendar-day.selected { outline: 2px solid #075985; outline-offset: -2px; }
+    .calendar-blank { background: transparent; }
+    .calendar-details { margin-top: 1rem; padding: .75rem; border: 1px solid #d3e0e7; border-radius: .6rem; background: #fff; }
+    .calendar-details h3 { margin: 0 0 .5rem; font-size: 1.1em; }
+    .calendar-details h4 { margin: .75rem 0 .25rem; font-size: 1em; }
+    .calendar-details p { margin: .25rem 0; font-size: .9em; }
+    .calendar-details ul { margin: .25rem 0; padding-left: 1.25rem; font-size: .9em; }
     h1 { margin: 0 0 .35rem; font-size: clamp(2.581875rem, 8.60625vw, 3.37078125rem); line-height: 1.2; overflow-wrap: anywhere; }
     h2 { margin: 0 0 .65rem; font-size: 1.72125rem; }
+    #medications-title, #daily-title, #weekly-title { font-size: 1.9rem; }
     p { margin: .5rem 0 1rem; }
     .eyebrow { margin: 0 0 .35rem; color: #445b6b; font-size: 1.2909375rem; font-weight: 650; }
     .card { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #d3e0e7; border-radius: .9rem; background: #fff; box-shadow: 0 5px 16px rgb(23 50 74 / 6%); }
@@ -47,9 +77,16 @@
     #daily-complete { border-left-color: #a34b00; background: #ffd9ad; color: #5c2a00; }
     #weekly-complete { border-left-color: #287044; background: #ccebd5; color: #174b2a; }
     @media (min-width: 60rem) {
-      #medication-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #medication-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 40rem) {
+      .year-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 24rem) {
+      .year-calendar { grid-template-columns: 1fr; }
     }
     @media (max-width: 34rem) {
+      .page-heading { flex-wrap: wrap; }
       .medication-entry { flex-wrap: wrap; }
       .frequency-picker { align-self: flex-start; }
     }
@@ -67,7 +104,10 @@
 <body>
   <main>
     <p class="eyebrow">My Medication Tracker SMART Patient App</p>
-    <h1 id="patient-name">Your home</h1>
+    <header class="page-heading">
+      <h1 id="patient-name">Your home</h1>
+      <time id="current-date"></time>
+    </header>
 
     <div id="medication-columns">
       <section class="card" aria-labelledby="medications-title">
@@ -90,6 +130,21 @@
         <p id="weekly-empty" class="schedule-empty">Choose Weekly from a medication's schedule menu to add it here.</p>
         <ul id="weekly-list" class="scheduled-medications" hidden></ul>
         <p id="weekly-complete" class="status schedule-complete" role="status" hidden>All medications for this week have been completed.</p>
+      </section>
+
+      <section class="card" id="past-medications-card" aria-labelledby="past-medications-title">
+        <button id="past-medications-toggle" class="calendar-toggle" type="button" aria-expanded="false" aria-controls="past-medications-view">View Past Taken Medications</button>
+        <div id="past-medications-view" hidden>
+          <h2 id="past-medications-title">Medication history</h2>
+          <p class="calendar-legend">Orange days show all Daily medications marked taken. Light green bands show weeks; deeper green means all Weekly medications were marked taken. A day without orange may mean a missed dose or no app history for that date.</p>
+          <div class="calendar-controls">
+            <button id="previous-calendar-year" class="calendar-year-button" type="button" aria-label="Show previous year">Previous</button>
+            <h3 id="calendar-year"></h3>
+            <button id="next-calendar-year" class="calendar-year-button" type="button" aria-label="Show next year">Next</button>
+          </div>
+          <div id="year-calendar" class="year-calendar"></div>
+          <section id="calendar-details" class="calendar-details" aria-live="polite" hidden></section>
+        </div>
       </section>
     </div>
 
@@ -114,11 +169,16 @@
     var medicationSchedule = {
       assignments: Object.create(null),
       dailyTaken: Object.create(null),
-      weeklyTaken: Object.create(null)
+      weeklyTaken: Object.create(null),
+      dailyExpected: Object.create(null),
+      weeklyExpected: Object.create(null)
     };
+    var calendarYear = new Date().getFullYear();
 
     // Completes the existing SMART session, reads Patient.name, and starts the current medication search.
     // The student sees their name at the top, then the Medications section.
+    setCurrentDate();
+
     FHIR.oauth2.ready()
       .then(function (client) {
         return client.patient.read().then(function (patient) {
@@ -164,7 +224,7 @@
       saveMedicationSchedule();
       item.querySelector(".frequency-picker").hidden = true;
       item.querySelector(".medication-choice").setAttribute("aria-expanded", "false");
-      renderScheduledLists();
+      showMedications(currentMedications);
     });
 
     document.getElementById("daily-list").addEventListener("change", handleScheduleCheck);
@@ -176,6 +236,21 @@
       event.currentTarget.setAttribute("aria-expanded", String(editingSchedule));
       document.getElementById("edit-schedule-instructions").hidden = !editingSchedule;
       renderScheduledLists();
+    });
+
+    document.getElementById("past-medications-toggle").addEventListener("click", function (event) {
+      var view = document.getElementById("past-medications-view");
+      view.hidden = !view.hidden;
+      event.currentTarget.setAttribute("aria-expanded", String(!view.hidden));
+      if (!view.hidden) renderYearCalendar();
+    });
+    document.getElementById("previous-calendar-year").addEventListener("click", function () {
+      calendarYear -= 1;
+      renderYearCalendar();
+    });
+    document.getElementById("next-calendar-year").addEventListener("click", function () {
+      calendarYear += 1;
+      renderYearCalendar();
     });
 
     // Displays the signed-in patient's Patient.name list without assuming given names exist.
@@ -220,11 +295,13 @@
     function showMedications(requests) {
       document.getElementById("medication-loading").hidden = true;
       currentMedications = requests.filter(function (request) { return request.status === "active"; });
+      rememberExpectedSchedules();
       var list = document.getElementById("medication-list");
       list.textContent = "";
       if (!currentMedications.length) {
         document.getElementById("medication-empty").hidden = false;
         renderScheduledLists();
+        if (!document.getElementById("past-medications-view").hidden) renderYearCalendar();
         return;
       }
       currentMedications.forEach(function (request, index) {
@@ -235,6 +312,7 @@
       });
       list.hidden = false;
       renderScheduledLists();
+      if (!document.getElementById("past-medications-view").hidden) renderYearCalendar();
     }
 
     // Loads this patient's schedule choices and check dates from this browser's local storage.
@@ -244,16 +322,34 @@
       if (!scheduleStorageKey) return;
       try {
         var saved = JSON.parse(localStorage.getItem(scheduleStorageKey) || "{}");
+        var dailyTaken = Object.create(null);
+        Object.keys(saved.dailyTaken || {}).forEach(function (medicationId) {
+          var value = saved.dailyTaken[medicationId];
+          dailyTaken[medicationId] = Array.isArray(value)
+            ? value.filter(function (date) { return typeof date === "string"; })
+            : typeof value === "string" ? [value] : [];
+        });
+        var weeklyTaken = Object.create(null);
+        Object.keys(saved.weeklyTaken || {}).forEach(function (medicationId) {
+          var value = saved.weeklyTaken[medicationId];
+          weeklyTaken[medicationId] = Array.isArray(value)
+            ? value.filter(function (record) { return record && record.week; })
+            : value && value.week ? [value] : [];
+        });
         medicationSchedule = {
           assignments: Object.assign(Object.create(null), saved.assignments || {}),
-          dailyTaken: Object.assign(Object.create(null), saved.dailyTaken || {}),
-          weeklyTaken: Object.assign(Object.create(null), saved.weeklyTaken || {})
+          dailyTaken: dailyTaken,
+          weeklyTaken: weeklyTaken,
+          dailyExpected: Object.assign(Object.create(null), saved.dailyExpected || {}),
+          weeklyExpected: Object.assign(Object.create(null), saved.weeklyExpected || {})
         };
       } catch (error) {
         medicationSchedule = {
           assignments: Object.create(null),
           dailyTaken: Object.create(null),
-          weeklyTaken: Object.create(null)
+          weeklyTaken: Object.create(null),
+          dailyExpected: Object.create(null),
+          weeklyExpected: Object.create(null)
         };
       }
     }
@@ -348,8 +444,8 @@
           ? medicationSchedule.dailyTaken[medicationId]
           : medicationSchedule.weeklyTaken[medicationId];
         var checked = frequency === "daily"
-          ? record === today
-          : Boolean(record && record.week === week);
+          ? isDailyTakenOn(medicationId, today)
+          : Boolean(weeklyTakenRecord(medicationId, week));
         if (!checked) allDone = false;
 
         var item = document.createElement("li");
@@ -377,7 +473,8 @@
           item.appendChild(label);
         }
 
-        var takenDate = frequency === "daily" ? record : record && record.date;
+        var weekRecord = frequency === "weekly" ? weeklyTakenRecord(medicationId, week) : null;
+        var takenDate = frequency === "daily" ? (checked ? today : "") : weekRecord && weekRecord.date;
         if (checked && takenDate) {
           var time = document.createElement("time");
           time.className = "taken-date";
@@ -398,8 +495,6 @@
       if (!button) return;
       var medicationId = button.getAttribute("data-medication-id");
       delete medicationSchedule.assignments[medicationId];
-      delete medicationSchedule.dailyTaken[medicationId];
-      delete medicationSchedule.weeklyTaken[medicationId];
       saveMedicationSchedule();
       showMedications(currentMedications);
     }
@@ -411,24 +506,26 @@
       if (!checkbox.matches(".schedule-checkbox")) return;
       var medicationId = checkbox.getAttribute("data-medication-id");
       var frequency = checkbox.getAttribute("data-frequency");
+      var today = localDateKey(new Date());
+      var week = currentWeekKey();
       if (frequency === "daily") {
-        if (checkbox.checked) {
-          medicationSchedule.dailyTaken[medicationId] = localDateKey(new Date());
-        } else {
-          delete medicationSchedule.dailyTaken[medicationId];
-        }
+        var dailyDates = medicationSchedule.dailyTaken[medicationId] || [];
+        dailyDates = dailyDates.filter(function (date) { return date !== today; });
+        if (checkbox.checked) dailyDates.push(today);
+        if (dailyDates.length) medicationSchedule.dailyTaken[medicationId] = dailyDates;
+        else delete medicationSchedule.dailyTaken[medicationId];
       } else if (frequency === "weekly") {
+        var weeklyRecords = medicationSchedule.weeklyTaken[medicationId] || [];
+        weeklyRecords = weeklyRecords.filter(function (record) { return record.week !== week; });
         if (checkbox.checked) {
-          medicationSchedule.weeklyTaken[medicationId] = {
-            week: currentWeekKey(),
-            date: localDateKey(new Date())
-          };
-        } else {
-          delete medicationSchedule.weeklyTaken[medicationId];
+          weeklyRecords.push({ week: week, date: today });
         }
+        if (weeklyRecords.length) medicationSchedule.weeklyTaken[medicationId] = weeklyRecords;
+        else delete medicationSchedule.weeklyTaken[medicationId];
       }
       saveMedicationSchedule();
       renderScheduledLists();
+      if (!document.getElementById("past-medications-view").hidden) renderYearCalendar();
     }
 
     // Formats today's local calendar date for the Daily checklist.
@@ -441,8 +538,13 @@
     // Calculates the current ISO week for the Weekly checklist.
     // The student sees Weekly checks reset when a new calendar week begins.
     function currentWeekKey() {
-      var now = new Date();
-      var thursday = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      return isoWeekKey(new Date());
+    }
+
+    // Converts a local date into the ISO week key used by the weekly checklist and calendar.
+    // It reads the date's year, month, and day so weekly completion uses the same week in both views.
+    function isoWeekKey(date) {
+      var thursday = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
       var weekday = (thursday.getUTCDay() + 6) % 7;
       thursday.setUTCDate(thursday.getUTCDate() - weekday + 3);
       var year = thursday.getUTCFullYear();
@@ -450,6 +552,252 @@
       var firstMonday = new Date(Date.UTC(year, 0, 4 - ((januaryFourth.getUTCDay() + 6) % 7)));
       var weekNumber = Math.round((thursday.getTime() - firstMonday.getTime()) / 604800000) + 1;
       return year + "-W" + String(weekNumber).padStart(2, "0");
+    }
+
+    // Shows the current local date next to the patient's name.
+    // The student sees today's date at the top of the page.
+    function setCurrentDate() {
+      var date = new Date();
+      var node = document.getElementById("current-date");
+      node.dateTime = localDateKey(date);
+      node.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(date);
+    }
+
+    // Saves which medications were expected each day and week for later calendar history.
+    // It reads current schedule assignments and medication names so clicked dates can explain missing check marks.
+    function rememberExpectedSchedules() {
+      var today = localDateKey(new Date());
+      var week = currentWeekKey();
+      medicationSchedule.dailyExpected[today] = currentExpectedItems("daily");
+      medicationSchedule.weeklyExpected[week] = currentExpectedItems("weekly");
+      saveMedicationSchedule();
+    }
+
+    // Builds the medication names and ids expected for one schedule.
+    // It reads the current MedicationRequest list and saved assignments for the calendar and checklists.
+    function currentExpectedItems(frequency) {
+      return currentMedications.filter(function (request, index) {
+        return medicationSchedule.assignments[medicationIdentifier(request, index)] === frequency;
+      }).map(function (request) {
+        var actualIndex = currentMedications.indexOf(request);
+        return {
+          id: medicationIdentifier(request, actualIndex),
+          name: medicationName(request)
+        };
+      });
+    }
+
+    // Checks whether one daily medication was marked for a date.
+    // It reads the medication's saved dailyTaken dates for calendar coloring and checkboxes.
+    function isDailyTakenOn(medicationId, dateKey) {
+      var dates = medicationSchedule.dailyTaken[medicationId] || [];
+      return Array.isArray(dates) && dates.indexOf(dateKey) !== -1;
+    }
+
+    // Finds whether a weekly medication was marked during a specified ISO week.
+    // It reads weeklyTaken history for the weekly list and calendar.
+    function weeklyTakenRecord(medicationId, weekKey) {
+      var records = medicationSchedule.weeklyTaken[medicationId] || [];
+      return Array.isArray(records) ? records.filter(function (record) {
+        return record && record.week === weekKey;
+      })[0] || null : null;
+    }
+
+    // Returns the daily medication set saved for a date, or current assignments for older dates without snapshots.
+    // It reads dailyExpected and lets the student see which medications were not marked.
+    function expectedItemsForDay(dateKey) {
+      if (Object.prototype.hasOwnProperty.call(medicationSchedule.dailyExpected, dateKey)) {
+        return medicationSchedule.dailyExpected[dateKey] || [];
+      }
+      return currentExpectedItems("daily");
+    }
+
+    // Returns the weekly medication set saved for a week, or current assignments when no snapshot exists.
+    // It reads weeklyExpected so each calendar week can show completion and missing medications.
+    function expectedItemsForWeek(weekKey) {
+      if (Object.prototype.hasOwnProperty.call(medicationSchedule.weeklyExpected, weekKey)) {
+        return medicationSchedule.weeklyExpected[weekKey] || [];
+      }
+      return currentExpectedItems("weekly");
+    }
+
+    // Checks whether every expected daily medication was marked on one date.
+    // It reads the date's expected list and dailyTaken history to color a completed calendar day orange.
+    function isDailyComplete(dateKey) {
+      var expected = expectedItemsForDay(dateKey);
+      return expected.length > 0 && expected.every(function (item) {
+        return isDailyTakenOn(item.id || item, dateKey);
+      });
+    }
+
+    // Checks whether every expected weekly medication was marked during one ISO week.
+    // It reads that week's expected list and weeklyTaken history to deepen the week's green calendar band.
+    function isWeekComplete(weekKey) {
+      var expected = expectedItemsForWeek(weekKey);
+      return expected.length > 0 && expected.every(function (item) {
+        return Boolean(weeklyTakenRecord(item.id || item, weekKey));
+      });
+    }
+
+    // Renders all twelve months for the selected year.
+    // It reads saved daily and weekly completion history to show orange days and green week bands.
+    function renderYearCalendar() {
+      document.getElementById("calendar-year").textContent = String(calendarYear);
+      var root = document.getElementById("year-calendar");
+      root.textContent = "";
+      document.getElementById("calendar-details").hidden = true;
+      for (var month = 0; month < 12; month += 1) {
+        root.appendChild(buildCalendarMonth(calendarYear, month));
+      }
+    }
+
+    // Builds one month with week backgrounds and clickable date cells.
+    // It reads dailyTaken and weeklyTaken so complete days and weeks receive their colors.
+    function buildCalendarMonth(year, month) {
+      var section = document.createElement("section");
+      section.className = "calendar-month";
+      var title = document.createElement("h4");
+      title.textContent = new Intl.DateTimeFormat(undefined, { month: "long" })
+        .format(new Date(year, month, 1));
+      section.appendChild(title);
+
+      var weekdays = document.createElement("div");
+      weekdays.className = "calendar-weekdays";
+      ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].forEach(function (day) {
+        var label = document.createElement("span");
+        label.textContent = day.slice(0, 1);
+        label.setAttribute("aria-label", day);
+        weekdays.appendChild(label);
+      });
+      section.appendChild(weekdays);
+
+      var weeks = document.createElement("div");
+      var firstOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+      var cells = [];
+      for (var blank = 0; blank < firstOffset; blank += 1) cells.push(null);
+      for (var dayNumber = 1; dayNumber <= daysInMonth; dayNumber += 1) cells.push(dayNumber);
+      while (cells.length % 7) cells.push(null);
+
+      for (var start = 0; start < cells.length; start += 7) {
+        var weekCells = cells.slice(start, start + 7);
+        var firstDay = weekCells.filter(function (day) { return day !== null; })[0];
+        var weekDate = new Date(year, month, firstDay);
+        var weekKey = isoWeekKey(weekDate);
+        var row = document.createElement("div");
+        row.className = "calendar-week-row";
+        if (isWeekComplete(weekKey)) row.classList.add("week-complete");
+
+        weekCells.forEach(function (day) {
+          if (day === null) {
+            var blankCell = document.createElement("span");
+            blankCell.className = "calendar-blank";
+            blankCell.setAttribute("aria-hidden", "true");
+            row.appendChild(blankCell);
+            return;
+          }
+
+          var date = new Date(year, month, day);
+          var dateKey = localDateKey(date);
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "calendar-day";
+          button.textContent = String(day);
+          var dateLabel = formatScheduleDate(dateKey);
+          var dayComplete = isDailyComplete(dateKey);
+          if (dayComplete) button.classList.add("day-complete");
+          if (dateKey === localDateKey(new Date())) button.classList.add("today");
+          button.setAttribute("aria-label", dateLabel + (dayComplete
+            ? ", all daily medications marked taken"
+            : ", no complete daily medication record"));
+          button.addEventListener("click", function () {
+            var selected = document.querySelectorAll(".calendar-day.selected");
+            selected.forEach(function (item) { item.classList.remove("selected"); });
+            button.classList.add("selected");
+            showCalendarDateDetails(dateKey);
+          });
+          row.appendChild(button);
+        });
+        weeks.appendChild(row);
+      }
+      section.appendChild(weeks);
+      return section;
+    }
+
+    // Shows daily and weekly medications that were not marked for a clicked date.
+    // It reads the saved schedule snapshots and taken dates, then lists missing medication names below the calendar.
+    function showCalendarDateDetails(dateKey) {
+      var details = document.getElementById("calendar-details");
+      details.textContent = "";
+      var heading = document.createElement("h3");
+      heading.textContent = "Taken history for " + formatScheduleDate(dateKey);
+      details.appendChild(heading);
+      details.hidden = false;
+
+      var today = localDateKey(new Date());
+      if (dateKey > today) {
+        var future = document.createElement("p");
+        future.textContent = "This date is in the future; no taken history is available yet.";
+        details.appendChild(future);
+        return;
+      }
+
+      var dailyExpected = expectedItemsForDay(dateKey);
+      var weekKey = isoWeekKey(new Date(
+        Number(dateKey.slice(0, 4)),
+        Number(dateKey.slice(5, 7)) - 1,
+        Number(dateKey.slice(8, 10))
+      ));
+      var weeklyExpected = expectedItemsForWeek(weekKey);
+      addCalendarHistoryGroup(details, "Daily medications", dailyExpected, function (item) {
+        return isDailyTakenOn(item.id || item, dateKey);
+      });
+      addCalendarHistoryGroup(details, "Weekly medications", weeklyExpected, function (item) {
+        return Boolean(weeklyTakenRecord(item.id || item, weekKey));
+      });
+    }
+
+    // Adds one daily or weekly section to the clicked-date details.
+    // It reads the expected medication names and completion state so the student sees which items lack a check mark.
+    function addCalendarHistoryGroup(parent, title, expected, isTaken) {
+      var heading = document.createElement("h4");
+      heading.textContent = title;
+      parent.appendChild(heading);
+      if (!expected.length) {
+        var none = document.createElement("p");
+        none.textContent = "No medications were assigned to this schedule in the saved history.";
+        parent.appendChild(none);
+        return;
+      }
+      var missing = expected.filter(function (item) { return !isTaken(item); });
+      if (!missing.length) {
+        var complete = document.createElement("p");
+        complete.textContent = "All medications for this " + (title === "Daily medications" ? "day" : "week")
+          + " were marked taken.";
+        parent.appendChild(complete);
+        return;
+      }
+      var explanation = document.createElement("p");
+      explanation.textContent = "Not marked as taken:";
+      parent.appendChild(explanation);
+      var list = document.createElement("ul");
+      missing.forEach(function (item) {
+        var row = document.createElement("li");
+        row.textContent = historyMedicationName(item);
+        list.appendChild(row);
+      });
+      parent.appendChild(list);
+    }
+
+    // Gets the saved medication name for calendar details.
+    // It reads the stored name or current MedicationRequest list so the student can identify missed items.
+    function historyMedicationName(item) {
+      if (item && item.name) return item.name;
+      var medicationId = item && item.id ? item.id : item;
+      var request = currentMedications.filter(function (candidate, index) {
+        return medicationIdentifier(candidate, index) === medicationId;
+      })[0];
+      return request ? medicationName(request) : "Medication no longer in the current list";
     }
 
     // Formats the locally saved taken date for display.
