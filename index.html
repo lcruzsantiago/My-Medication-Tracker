@@ -18,7 +18,7 @@
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; padding: 0.25rem; font-size: 1.7953125rem; }
     main { width: min(100%, 54rem); margin: 0 auto; }
-    h1 { margin: 0 0 .05rem; font-size: clamp(2.7515625rem, 7.171875vw, 2.808984375rem); line-height: 1.2; }
+    h1 { margin: 0 0 .05rem; font-size: clamp(3.164296875rem, 8.24765625vw, 3.23033203125rem); line-height: 1.2; color: #a34b00; }
     h2 { margin: 0 0 .5rem; font-size: 1.974609375rem; }
     p { margin: .5rem 0 1rem; }
     ul { margin: .25rem 0 0; padding-left: 1.25rem; }
@@ -79,7 +79,9 @@
       overflow: visible;
     }
 
-    #identity { margin-bottom: 0; font-size: 1.255078125rem; }
+    #signed-out { border-width: 1.1px; }
+    #identity { margin-bottom: 0; font-size: 1em; }
+    #allergies-title { color: #842626; }
     #record > p:last-child { margin: 1rem 0 0; }
     [hidden] { display: none !important; }
     @media (max-width: 30rem) {
@@ -109,7 +111,7 @@
         <ul id="problems"></ul>
       </section>
       <section class="card-section">
-        <h2>Allergies</h2>
+        <h2 id="allergies-title">Allergies</h2>
         <ul id="allergies"></ul>
       </section>
       <section class="card-section">
