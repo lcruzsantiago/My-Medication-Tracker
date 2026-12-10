@@ -8,7 +8,7 @@ My Medication Tracker is an application created for patients to help them avoid 
 - The app uses a Patient Standalone Launch Mode 
 - The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
-- The app uses the authorized resources in order to create a International Patient Summary with QR code and SMART Health Link.
+- The app uses the authorized resources in order to allow patients to view their medications and create a International Patient Summary with SMART Health Link.
 
 ## Files
 
