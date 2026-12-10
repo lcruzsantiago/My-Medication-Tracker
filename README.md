@@ -1,14 +1,22 @@
-# SMART Patient App
+# My Medication Tracker, a SMART Patient App
 
-A patient-facing SMART on FHIR app for GitHub Pages. The patient signs in against the SMART Health IT R4 sandbox. The app builds an International Patient Summary from that record and can create a SMART Health Link for it.
+My Medication Tracker is an application created for patients to help them avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
+
+## Highlights
+
+-My Medication Tracker is currently a demo
+-The app uses the Patient Standalone Launch Mode 
+-The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources
+- The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
+- The app uses the authorized resources in order to create a International Patient Summary with QR code and SMART Health Link.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | App home and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
+| `index.html` | The first page of the App and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
+|`home.html`|  Medication tracker and schedule. |
 | `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
-| `health.html` | Static hosting smoke check. |
 | `.nojekyll` | Serves the files as-is on GitHub Pages. |
 | `README.md` | Publishing instructions and how to sign in. |
 
@@ -20,11 +28,9 @@ A patient-facing SMART on FHIR app for GitHub Pages. The patient signs in agains
 
 | Page | Default GitHub Pages URL |
 | --- | --- |
-| App, after sign-in | `https://<owner>.github.io/<repo>/` |
-| Health check | `https://<owner>.github.io/<repo>/health.html` |
-| Patient sign-in | `https://<owner>.github.io/<repo>/launch.html` |
-
-These URLs assume a project site with the default domain. A repository named `<owner>.github.io` publishes at `https://<owner>.github.io/`, with the file paths directly under that root. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+| App, after sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/` |
+| Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
+| Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
 
 ## Patient sign-in
 
