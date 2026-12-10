@@ -20,7 +20,7 @@ My Medication Tracker is an application created for patients to help them avoid 
 | `.nojekyll` | Serves the files as-is on GitHub Pages. |
 | `README.md` | Publishing instructions and how to sign in. |
 
-## Publish and verify
+## How to publish and verify:
 
 1. Put these files, including `.nojekyll`, at the root of a GitHub project repository and push them to `main`.
 2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
@@ -32,6 +32,6 @@ My Medication Tracker is an application created for patients to help them avoid 
 | Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
 | Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
 
-## Patient sign-in
+## Patient sign-in details
 
 `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/). The scope includes `patient/Patient.read` plus the summary resources (AllergyIntolerance, Condition, MedicationRequest, Immunization, Observation). The sandbox does not implement `Patient/$summary`, so `index.html` assembles the [International Patient Summary](https://hl7.org/fhir/uv/ips/) in the browser. **Create health link** encrypts that document and hosts it on the public [SHL demo API](https://api.vaxx.link), then builds a [SMART Health Link](https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html) you can scan in the [viewer](https://viewer.tcpdev.org/). [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/app-launch.html)
