@@ -2,7 +2,7 @@
 
 My Medication Tracker is an application created for patients to help them avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
 
-## Highlights
+## Highlights 💡
 
 - My Medication Tracker is currently a demo
 - The app uses a Patient Standalone Launch Mode 
@@ -10,7 +10,7 @@ My Medication Tracker is an application created for patients to help them avoid 
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
 - The app uses the authorized resources in order to allow patients to view their medications and create a International Patient Summary with SMART Health Link.
 
-## Files
+## Files 📂
 
 | File | Purpose |
 | --- | --- |
