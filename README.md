@@ -10,7 +10,7 @@ My Medication Tracker is an application created for patients to help them avoid 
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
 - The app uses the authorized resources in order to allow patients to view their medications and create a International Patient Summary with SMART Health Link.
 
-## Launch instructions
+## 📌 Launch instructions
 
 - Visit the app through opening this URL: https://lcruzsantiago.github.io/My-Medication-Tracker/
 - The app uses synthetic data from the SMART R4 FHIR sandbox, click the *Sign in* link, select a synthetic patient case, click *Login* and then *Approve* to use it in the app.
@@ -25,9 +25,42 @@ My Medication Tracker is an application created for patients to help them avoid 
 4. Click Approve
 5. If the synthetic patient which was selected had medications listed in the patient's EHR then the medication tracker will show a list of these medications.
    
-### A successful launch
+### 🎉 A successful launch
 
-A successful launch will show a patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
+A successful launch will show the selected patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
+
+## Requirement 1
+
+### App purpose
+
+The purpose of the app is to be a digital medication tracker which can help patient's manage taking daily and weekly medications. This app aims to provide one solution to the problem of a patient accidentally missing a medication dose through helping users remember which medications they have and have not taken.
+
+### Intended User
+
+The intended user of the app is any patient which must manage their regularly taken medications.
+
+### Changes from the starter app
+
+The changes from the starter app is added functionality in being able to track medications. These functions include: 
+
+- A way to sort which medications from the EHR are taken daily and weekly.
+- A way to indicate which medications have been taken on that date.
+- A way to view past taken medications.
+  
+Additional Changes to the starter app include:
+
+- Added graphic user interface across each page of the app through added background, buttons and boxes surrounding text. 
+
+## Requirement 2
+
+## Requirement 3
+
+## Requirement 4
+
+## Requirement 5
+
+## Requirement 6
+
 
 ## 📂 Files
 
