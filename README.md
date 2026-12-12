@@ -10,6 +10,17 @@ My Medication Tracker is an application created for patients to help them avoid 
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
 - The app uses the authorized resources in order to allow patients to view their medications and create a International Patient Summary with SMART Health Link.
 
+## Launch instructions
+
+-Visit the app through opening this URL: https://lcruzsantiago.github.io/My-Medication-Tracker/
+- The app uses synthetic data from the SMART R4 FHIR sandbox, click the *Sign in* link, select a synthetic patient case, click *Login* and then *Approve* to use it in the app.
+- The app is patient facing and launches through using a patient standalone launch mode.
+- Reviewers may select any synthetic test patient case to review the app, no other values or settings are required.
+  
+### Steps
+
+1. 
+  
 ## Files 📂
 
 | File | Purpose |
