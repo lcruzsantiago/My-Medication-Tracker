@@ -2,7 +2,7 @@
 
 My Medication Tracker is an application created for patients to help them avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
 
-## Highlights 💡
+## 💡 Highlights
 
 - My Medication Tracker is currently a demo
 - The app uses a Patient Standalone Launch Mode 
@@ -17,11 +17,19 @@ My Medication Tracker is an application created for patients to help them avoid 
 - The app is patient facing and launches through using a patient standalone launch mode.
 - Reviewers may select any synthetic test patient case to review the app, no other values or settings are required.
   
-### Steps
+### ✅ Steps
 
-1. 
-  
-## Files 📂
+1. Click this link to enter My Medication Tracker: https://lcruzsantiago.github.io/My-Medication-Tracker/
+2. Click the Sign in button
+3. Select a synthetic patient case and click Login
+4. Click Approve
+5. If the synthetic patient which was selected had medications listed in the patient's EHR then the medication tracker will show a list of these medications.
+   
+### A successful launch
+
+A successful launch will show a patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
+
+## 📂 Files
 
 | File | Purpose |
 | --- | --- |
