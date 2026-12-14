@@ -176,7 +176,7 @@
     var calendarYear = new Date().getFullYear();
 
     // Completes the existing SMART session, reads Patient.name, and starts the current medication search.
-    // The student sees their name at the top, then the Medications section.
+    // The user sees their name at the top, then the Medications section.
     setCurrentDate();
 
     FHIR.oauth2.ready()
@@ -254,7 +254,7 @@
     });
 
     // Displays the signed-in patient's Patient.name list without assuming given names exist.
-    // The student sees the patient name above their medications, or a clear missing-name label.
+    // The user sees the patient name above their medications, or a clear missing-name label.
     function showPatientName(patient) {
       var names = Array.isArray(patient.name) ? patient.name : [];
       var name = names.filter(function (item) { return item.use === "official"; })[0] || names[0];
