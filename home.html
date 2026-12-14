@@ -69,6 +69,8 @@
     .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.59375rem; line-height: 1.25; cursor: pointer; }
     .checklist-label input { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin: .12em 0 0; accent-color: #075985; }
     .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1.275rem; }
+    .reset-dose-history { display: block; margin-top: .45rem; padding: .35rem .6rem; background: #842626; font-size: .8em; }
+    .reset-dose-history:hover { background: #5b1717; }
     .schedule-edit-choice { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
     .schedule-edit-choice:focus-visible, .edit-schedule-toggle:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
     .edit-schedule-toggle { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #075985; color: #fff; font: inherit; font-weight: 650; text-align: left; cursor: pointer; }
@@ -231,6 +233,7 @@
 
     document.getElementById("daily-list").addEventListener("change", handleScheduleCheck);
     document.getElementById("weekly-list").addEventListener("change", handleScheduleCheck);
+    document.getElementById("daily-list").addEventListener("click", handleDoseHistoryReset);
     document.getElementById("daily-list").addEventListener("click", handleScheduleEdit);
     document.getElementById("weekly-list").addEventListener("click", handleScheduleEdit);
     document.getElementById("edit-schedule-toggle").addEventListener("click", function (event) {
@@ -458,6 +461,9 @@
         var isTwiceDaily = frequency === "daily"
           && medicationSchedule.assignments[medicationId] === "twice-daily";
         var doseRecord = isTwiceDaily ? twiceDailyRecord(medicationId, today) : null;
+        var doseHistory = isTwiceDaily ? medicationSchedule.twiceDailyTaken[medicationId] || [] : [];
+        var dailyHistory = isTwiceDaily ? medicationSchedule.dailyTaken[medicationId] || [] : [];
+        var hasDoseHistory = doseHistory.length > 0 || dailyHistory.length > 0;
         var checked = frequency === "daily"
           ? isTwiceDaily
             ? Boolean(doseRecord && doseRecord.firstTakenAt && doseRecord.secondTakenAt)
@@ -500,6 +506,14 @@
           if (doseRecord && doseRecord.secondTakenAt) {
             item.appendChild(createDoseTime("Second dose taken: ", doseRecord.secondTakenAt));
           }
+          if (!editingSchedule && hasDoseHistory) {
+            var resetButton = document.createElement("button");
+            resetButton.type = "button";
+            resetButton.className = "reset-dose-history";
+            resetButton.setAttribute("data-medication-id", medicationId);
+            resetButton.textContent = "Reset dose history";
+            item.appendChild(resetButton);
+          }
         } else {
           var weekRecord = frequency === "weekly" ? weeklyTakenRecord(medicationId, week) : null;
           var takenDate = frequency === "daily" ? (checked ? today : "") : weekRecord && weekRecord.date;
@@ -527,6 +541,19 @@
         timeStyle: "short"
       }).format(new Date(timestamp));
       return time;
+    }
+
+    // Clears all saved daily dose dates for the selected Twice daily medication.
+    // It removes twiceDailyTaken and dailyTaken for that medication so the user sees no dose history.
+    function handleDoseHistoryReset(event) {
+      var button = event.target.closest(".reset-dose-history");
+      if (!button) return;
+      var medicationId = button.getAttribute("data-medication-id");
+      delete medicationSchedule.twiceDailyTaken[medicationId];
+      delete medicationSchedule.dailyTaken[medicationId];
+      saveMedicationSchedule();
+      renderScheduledLists();
+      if (!document.getElementById("past-medications-view").hidden) renderYearCalendar();
     }
 
     // Removes a medication from its Daily or Weekly assignment when Edit Medication Schedule is active.
