@@ -15,101 +15,536 @@
       background-attachment: fixed;
       line-height: 1.55;
     }
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 1.25rem; font-size: 1.434375rem; }
-    main { width: min(100%, 78rem); margin: 0 auto; }
-    .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-    .page-heading h1 { min-width: 0; }
-    #current-date { flex: 0 0 auto; margin-top: .35rem; color: #445b6b; font-weight: 650; text-align: right; }
-    .calendar-toggle { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #075985; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
-    .calendar-toggle:hover, .calendar-year-button:hover { background: #06466a; }
-    .calendar-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: .75rem 0; }
-    .calendar-controls h3 { margin: 0; font-size: 1.2em; }
-    .calendar-year-button { padding: .45rem .65rem; border: 0; border-radius: .45rem; background: #075985; color: #fff; font: inherit; cursor: pointer; }
-    .calendar-legend { margin: .75rem 0; font-size: .9em; }
-    .year-calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-    .calendar-month { min-width: 0; padding: .5rem; border: 1px solid #d3e0e7; border-radius: .6rem; background: #fff; }
-    .calendar-month h4 { margin: 0 0 .35rem; font-size: .95em; text-align: center; }
-    .calendar-weekdays, .calendar-week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-    .calendar-weekdays { margin-bottom: 2px; color: #445b6b; font-size: .68em; font-weight: 650; text-align: center; }
-    .calendar-week-row { margin-bottom: 2px; border-radius: .25rem; background: #e5f5ee; }
-    .calendar-week-row.week-complete { background: #c2e7d2; }
-    .calendar-day, .calendar-blank { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border: 1px solid transparent; border-radius: .2rem; font: inherit; font-size: .68em; }
-    .calendar-day { padding: 0; background: transparent; color: #17324a; cursor: pointer; }
-    .calendar-day:hover { border-color: #075985; }
-    .calendar-day.day-complete { background: #f6a84d; color: #3d240a; font-weight: 700; }
-    .calendar-day.today { border-color: #17324a; }
-    .calendar-day.selected { outline: 2px solid #075985; outline-offset: -2px; }
-    .calendar-blank { background: transparent; }
-    .calendar-details { margin-top: 1rem; padding: .75rem; border: 1px solid #d3e0e7; border-radius: .6rem; background: #fff; }
-    .calendar-details h3 { margin: 0 0 .5rem; font-size: 1.1em; }
-    .calendar-details h4 { margin: .75rem 0 .25rem; font-size: 1em; }
-    .calendar-details p { margin: .25rem 0; font-size: .9em; }
-    .calendar-details ul { margin: .25rem 0; padding-left: 1.25rem; font-size: .9em; }
-    h1 { margin: 0 0 .35rem; font-size: clamp(2.581875rem, 8.60625vw, 3.37078125rem); line-height: 1.2; overflow-wrap: anywhere; }
-    h2 { margin: 0 0 .65rem; font-size: 1.72125rem; }
-    #medications-title, #daily-title, #weekly-title { font-size: 1.9rem; }
-    p { margin: .5rem 0 1rem; }
-    .eyebrow { margin: 0 0 .35rem; color: #445b6b; font-size: 1.2909375rem; font-weight: 650; }
-    .card { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #d3e0e7; border-radius: .9rem; background: #fff; box-shadow: 0 5px 16px rgb(23 50 74 / 6%); }
-    #medication-columns > section[aria-labelledby="daily-title"] { background: #fff3e6; }
-    #medication-columns > section[aria-labelledby="weekly-title"] { background: #e5f5ee; }
-    .medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-    #medication-columns { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    #medication-columns > .card { margin-top: 1rem; min-width: 0; }
-    .medications li { display: flex; align-items: center; gap: .5rem; font-size: 1.59375rem; padding: .75rem 1rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
-    .medication-entry { display: flex; align-items: center; gap: .5rem; min-width: 0; }
-    .medication-choice { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
-    .medication-choice:hover { color: #075985; }
-    .medication-choice:focus-visible, .frequency-select:focus-visible, .checklist-label input:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
-    .frequency-picker { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .35rem .5rem; border: 1px solid #c5d5dd; border-radius: .5rem; background: #fff; font-size: 1.275rem; }
-    .frequency-picker select { max-width: 9rem; font: inherit; }
-    .scheduled-medications { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-    .scheduled-medications li { padding: .75rem; border: 1px solid #d3e0e7; border-radius: .7rem; background: #f8fbfc; box-shadow: 0 2px 8px rgb(23 50 74 / 5%); overflow-wrap: anywhere; }
-    .checklist-label { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.59375rem; line-height: 1.25; cursor: pointer; }
-    .checklist-label input { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin: .12em 0 0; accent-color: #075985; }
-    .taken-date { display: block; margin: .45rem 0 0 1.8em; font-size: 1.275rem; }
-    .schedule-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-    .schedule-actions h2 { margin: 0; }
-    .schedule-actions > .edit-schedule-toggle { font-size: 1.72125rem; }
-    #daily-list.resetting-dose-history li[data-frequency="twice-daily"] { cursor: pointer; outline: 2px solid #842626; outline-offset: 2px; }
-    .schedule-edit-choice { padding: 0; border: 0; background: transparent; color: #075985; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
-    .schedule-edit-choice:focus-visible, .edit-schedule-toggle:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
-    .edit-schedule-toggle { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #075985; color: #fff; font: inherit; font-weight: 650; text-align: left; cursor: pointer; }
-    .edit-schedule-toggle:hover { background: #06466a; }
-    .schedule-empty { margin: 0; }
-    #daily-complete { border-left-color: #a34b00; background: #ffd9ad; color: #5c2a00; }
-    #weekly-complete { border-left-color: #287044; background: #ccebd5; color: #174b2a; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.25rem;
+      font-size: 1.434375rem;
+    }
+
+    main {
+      width: min(100%, 78rem);
+      margin: 0 auto;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .page-heading h1 {
+      min-width: 0;
+    }
+
+    #current-date {
+      flex: 0 0 auto;
+      margin-top: .35rem;
+      color: #445b6b;
+      font-weight: 650;
+      text-align: right;
+    }
+
+    .calendar-toggle {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .55rem;
+      background: #075985;
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .calendar-toggle:hover, .calendar-year-button:hover {
+      background: #06466a;
+    }
+
+    .calendar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin: .75rem 0;
+    }
+
+    .calendar-controls h3 {
+      margin: 0;
+      font-size: 1.2em;
+    }
+
+    .calendar-year-button {
+      padding: .45rem .65rem;
+      border: 0;
+      border-radius: .45rem;
+      background: #075985;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .calendar-legend {
+      margin: .75rem 0;
+      font-size: .9em;
+    }
+
+    .year-calendar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .calendar-month {
+      min-width: 0;
+      padding: .5rem;
+      border: 1px solid #d3e0e7;
+      border-radius: .6rem;
+      background: #fff;
+    }
+
+    .calendar-month h4 {
+      margin: 0 0 .35rem;
+      font-size: .95em;
+      text-align: center;
+    }
+
+    .calendar-weekdays, .calendar-week-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 2px;
+      color: #445b6b;
+      font-size: .68em;
+      font-weight: 650;
+      text-align: center;
+    }
+
+    .calendar-week-row {
+      margin-bottom: 2px;
+      border-radius: .25rem;
+      background: #e5f5ee;
+    }
+
+    .calendar-week-row.week-complete {
+      background: #c2e7d2;
+    }
+
+    .calendar-day, .calendar-blank {
+      display: grid;
+      min-width: 0;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: .2rem;
+      font: inherit;
+      font-size: .68em;
+    }
+
+    .calendar-day {
+      padding: 0;
+      background: transparent;
+      color: #17324a;
+      cursor: pointer;
+    }
+
+    .calendar-day:hover {
+      border-color: #075985;
+    }
+
+    .calendar-day.day-complete {
+      background: #f6a84d;
+      color: #3d240a;
+      font-weight: 700;
+    }
+
+    .calendar-day.today {
+      border-color: #17324a;
+    }
+
+    .calendar-day.selected {
+      outline: 2px solid #075985;
+      outline-offset: -2px;
+    }
+
+    .calendar-blank {
+      background: transparent;
+    }
+
+    .calendar-details {
+      margin-top: 1rem;
+      padding: .75rem;
+      border: 1px solid #d3e0e7;
+      border-radius: .6rem;
+      background: #fff;
+    }
+
+    .calendar-details h3 {
+      margin: 0 0 .5rem;
+      font-size: 1.1em;
+    }
+
+    .calendar-details h4 {
+      margin: .75rem 0 .25rem;
+      font-size: 1em;
+    }
+
+    .calendar-details p {
+      margin: .25rem 0;
+      font-size: .9em;
+    }
+
+    .calendar-details ul {
+      margin: .25rem 0;
+      padding-left: 1.25rem;
+      font-size: .9em;
+    }
+
+    h1 {
+      margin: 0 0 .35rem;
+      font-size: clamp(2.581875rem, 8.60625vw, 3.37078125rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin: 0 0 .65rem;
+      font-size: 1.72125rem;
+    }
+
+    #medications-title, #daily-title, #weekly-title {
+      font-size: 1.9rem;
+    }
+
+    p {
+      margin: .5rem 0 1rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .35rem;
+      color: #445b6b;
+      font-size: 1.2909375rem;
+      font-weight: 650;
+    }
+
+    .card {
+      margin-top: 1rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid #d3e0e7;
+      border-radius: .9rem;
+      background: #fff;
+      box-shadow: 0 5px 16px rgb(23 50 74 / 6%);
+    }
+
+    #medication-columns > section[aria-labelledby="daily-title"] {
+      background: #fff3e6;
+    }
+
+    #medication-columns > section[aria-labelledby="weekly-title"] {
+      background: #e5f5ee;
+    }
+
+    .medications {
+      display: grid;
+      gap: .65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #medication-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    #medication-columns > .card {
+      margin-top: 1rem;
+      min-width: 0;
+    }
+
+    .medications li {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: 1.59375rem;
+      padding: .75rem 1rem;
+      border: 1px solid #d3e0e7;
+      border-radius: .7rem;
+      background: #f8fbfc;
+      box-shadow: 0 2px 8px rgb(23 50 74 / 5%);
+      overflow-wrap: anywhere;
+    }
+
+    .medication-entry {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-width: 0;
+    }
+
+    .medication-choice {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .medication-choice:hover {
+      color: #075985;
+    }
+
+    .medication-choice:focus-visible, .frequency-select:focus-visible, .checklist-label input:focus-visible {
+      outline: 3px solid #087ca8;
+      outline-offset: 3px;
+    }
+
+    .frequency-picker {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .35rem;
+      padding: .35rem .5rem;
+      border: 1px solid #c5d5dd;
+      border-radius: .5rem;
+      background: #fff;
+      font-size: 1.275rem;
+    }
+
+    .frequency-picker select {
+      max-width: 9rem;
+      font: inherit;
+    }
+
+    .scheduled-medications {
+      display: grid;
+      gap: .65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .scheduled-medications li {
+      padding: .75rem;
+      border: 1px solid #d3e0e7;
+      border-radius: .7rem;
+      background: #f8fbfc;
+      box-shadow: 0 2px 8px rgb(23 50 74 / 5%);
+      overflow-wrap: anywhere;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      font-size: 1.59375rem;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .checklist-label input {
+      flex: 0 0 auto;
+      width: 1.15em;
+      height: 1.15em;
+      margin: .12em 0 0;
+      accent-color: #075985;
+    }
+
+    .taken-date {
+      display: block;
+      margin: .45rem 0 0 1.8em;
+      font-size: 1.275rem;
+    }
+
+    .schedule-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .schedule-actions h2 {
+      margin: 0;
+    }
+
+    .schedule-actions > .edit-schedule-toggle {
+      font-size: 1.72125rem;
+    }
+
+    #daily-list.resetting-dose-history li[data-frequency="twice-daily"] {
+      cursor: pointer;
+      outline: 2px solid #842626;
+      outline-offset: 2px;
+    }
+
+    .schedule-edit-choice {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #075985;
+      font: inherit;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+      cursor: pointer;
+    }
+
+    .schedule-edit-choice:focus-visible, .edit-schedule-toggle:focus-visible {
+      outline: 3px solid #087ca8;
+      outline-offset: 3px;
+    }
+
+    .edit-schedule-toggle {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .55rem;
+      background: #075985;
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .edit-schedule-toggle:hover {
+      background: #06466a;
+    }
+
+    .schedule-empty {
+      margin: 0;
+    }
+
+    #daily-complete {
+      border-left-color: #a34b00;
+      background: #ffd9ad;
+      color: #5c2a00;
+    }
+
+    #weekly-complete {
+      border-left-color: #287044;
+      background: #ccebd5;
+      color: #174b2a;
+    }
+
     @media (min-width: 60rem) {
-      #medication-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #medication-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 40rem) {
-      .year-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .year-calendar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 24rem) {
-      .year-calendar { grid-template-columns: 1fr; }
+      .year-calendar {
+        grid-template-columns: 1fr;
+      }
     }
+
     @media (max-width: 34rem) {
-      body { font-size: 1.05rem; }
-      h1 { font-size: 1.85rem; }
-      h2, #medications-title, #daily-title, #weekly-title { font-size: 1.25rem; }
-      .eyebrow { font-size: 1rem; }
-      .page-heading { flex-wrap: wrap; }
-      .medication-entry { flex-wrap: wrap; }
-      .frequency-picker { align-self: flex-start; font-size: 1.05rem; }
-      .medications li, .checklist-label { font-size: 1.2rem; }
-      .taken-date { font-size: 1rem; }
-      .schedule-actions { align-items: stretch; flex-direction: column; }
-      .schedule-actions > *, .schedule-actions h2 .edit-schedule-toggle { width: 100%; font-size: 1.05rem; text-align: center; }
+      body {
+        font-size: 1.05rem;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+      h2, #medications-title, #daily-title, #weekly-title {
+        font-size: 1.25rem;
+      }
+      .eyebrow {
+        font-size: 1rem;
+      }
+      .page-heading {
+        flex-wrap: wrap;
+      }
+      .medication-entry {
+        flex-wrap: wrap;
+      }
+      .frequency-picker {
+        align-self: flex-start;
+        font-size: 1.05rem;
+      }
+      .medications li, .checklist-label {
+        font-size: 1.2rem;
+      }
+      .taken-date {
+        font-size: 1rem;
+      }
+      .schedule-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .schedule-actions > *, .schedule-actions h2 .edit-schedule-toggle {
+        width: 100%;
+        font-size: 1.05rem;
+        text-align: center;
+      }
     }
-    .status { margin: .75rem 0 0; padding: .75rem 1rem; border-left: 4px solid #526c7a; background: #f1f6f8; }
-    .error { border-left-color: #842626; background: #fff2f0; color: #5b1717; }
-    a { color: #075985; text-underline-offset: .15em; }
-    a:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
-    .summary-link { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #075985; color: #fff; font-weight: 650; text-decoration: none; }
-    .summary-link:hover { background: #06466a; }
-    .actions { margin-top: 1.25rem; }
-    [hidden] { display: none !important; }
+
+    .status {
+      margin: .75rem 0 0;
+      padding: .75rem 1rem;
+      border-left: 4px solid #526c7a;
+      background: #f1f6f8;
+    }
+
+    .error {
+      border-left-color: #842626;
+      background: #fff2f0;
+      color: #5b1717;
+    }
+
+    a {
+      color: #075985;
+      text-underline-offset: .15em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #087ca8;
+      outline-offset: 3px;
+    }
+
+    .summary-link {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .55rem;
+      background: #075985;
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .summary-link:hover {
+      background: #06466a;
+    }
+
+    .actions {
+      margin-top: 1.25rem;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
     @media (max-width: 30rem) { body { padding: .75rem; } }
   </style>
 </head>
@@ -145,10 +580,22 @@
       </section>
 
       <section class="card" id="past-medications-card" aria-labelledby="past-medications-title">
-        <button id="past-medications-toggle" class="calendar-toggle" type="button" aria-expanded="false" aria-controls="past-medications-view">View Past Taken Medications</button>
+        <button
+          id="past-medications-toggle"
+          class="calendar-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="past-medications-view"
+        >
+          View Past Taken Medications
+        </button>
         <div id="past-medications-view" hidden>
           <h2 id="past-medications-title">Medication history</h2>
-          <p class="calendar-legend">Orange days show all Daily medications marked taken. Light green bands show weeks; deeper green means all Weekly medications were marked taken. A day without orange may mean a missed dose or no app history for that date.</p>
+          <p class="calendar-legend">
+            Orange days show all Daily medications marked taken. Light green bands show weeks; deeper green
+            means all Weekly medications were marked taken. A day without orange may mean a missed dose or no
+            app history for that date.
+          </p>
           <div class="calendar-controls">
             <button id="previous-calendar-year" class="calendar-year-button" type="button" aria-label="Show previous year">Previous</button>
             <h3 id="calendar-year"></h3>
@@ -162,11 +609,35 @@
 
     <section class="card" id="edit-schedule" aria-labelledby="edit-schedule-title">
       <div class="schedule-actions">
-        <h2 id="edit-schedule-title"><button id="edit-schedule-toggle" class="edit-schedule-toggle" type="button" aria-expanded="false" aria-controls="edit-schedule-instructions">Edit Medication Schedule</button></h2>
-        <button id="reset-twice-daily-toggle" class="edit-schedule-toggle" type="button" aria-expanded="false" aria-controls="reset-twice-daily-instructions">Reset Twice Daily Dose History</button>
+        <h2 id="edit-schedule-title">
+          <button
+            id="edit-schedule-toggle"
+            class="edit-schedule-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="edit-schedule-instructions"
+          >
+            Edit Medication Schedule
+          </button>
+        </h2>
+        <button
+          id="reset-twice-daily-toggle"
+          class="edit-schedule-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="reset-twice-daily-instructions"
+        >
+          Reset Twice Daily Dose History
+        </button>
       </div>
-      <p id="edit-schedule-instructions" hidden>Click any medication in the Daily or Weekly list to remove it from that schedule and return it to the Medications list. Click Edit Medication Schedule again when you are finished.</p>
-      <p id="reset-twice-daily-instructions" hidden>Click any twice daily medication to reset its dose history for the day. Click Reset Twice Daily Dose History again when you are finished.</p>
+      <p id="edit-schedule-instructions" hidden>
+        Click any medication in the Daily or Weekly list to remove it from that schedule and return it to
+        the Medications list. Click Edit Medication Schedule again when you are finished.
+      </p>
+      <p id="reset-twice-daily-instructions" hidden>
+        Click any twice daily medication to reset its dose history for the day. Click Reset Twice Daily Dose
+        History again when you are finished.
+      </p>
     </section>
 
     <section class="card" aria-labelledby="summary-title">
