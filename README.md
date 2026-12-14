@@ -62,15 +62,15 @@ The app requests to read a patient's:
 - Observation
 - and AllergyIntolerance resources.
 
-###How the app requests these resources
+### How the app requests these resources
 
 The app requests these resources in the scope of the app's authorization request. FHIR.oauth2.authorize contains each part of the authorization request: the clientid, the scope, the redirectUri and the issuer or iss which is the SMART health IT sandbox. 
 
-###The relationships between the app and requested resources 
+### The relationships between the app and requested resources 
 
 The app sends the authorization request with the defined scope. Each requested resource has a .read after the resource which shows that the app will only view the requested resources without editing them. 
 
-###App use of returned data
+### App use of returned data
 
 The app requests resources in order to read the medications listed in a patient's record and to create an international health summary. 
 
