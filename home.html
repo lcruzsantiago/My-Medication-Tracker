@@ -89,6 +89,7 @@
       .page-heading { flex-wrap: wrap; }
       .medication-entry { flex-wrap: wrap; }
       .frequency-picker { align-self: flex-start; }
+      .medications li, .checklist-label { font-size: 1.1rem; }
     }
     .status { margin: .75rem 0 0; padding: .75rem 1rem; border-left: 4px solid #526c7a; background: #f1f6f8; }
     .error { border-left-color: #842626; background: #fff2f0; color: #5b1717; }
@@ -265,7 +266,7 @@
         var given = Array.isArray(name.given) ? name.given.join(" ") : "";
         displayName = (given + " " + (name.family || "")).trim() || displayName;
       }
-      document.getElementById("patient-name").textContent = displayName;
+      document.getElementById("patient-name").textContent = "Hello, " + displayName;
       document.title = displayName + " | SMART Patient App";
     }
 
