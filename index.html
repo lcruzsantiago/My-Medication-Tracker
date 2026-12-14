@@ -15,24 +15,105 @@
       background-attachment: fixed;
       line-height: 1.55;
     }
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 0.25rem; font-size: 1.7953125rem; }
-    main { width: min(100%, 54rem); margin: 0 auto; }
-    h1 { margin: -1 0 .05rem; font-size: clamp(4.164296875rem, 9.24765625vw, 4.23033203125rem); line-height: 1.2; color: #ff7700; text-align: center;}
-    h2 { margin: 0 0 .5rem; font-size: 1.974609375rem; }
-    p { margin: .5rem 0 1rem; }
-    ul { margin: .25rem 0 0; padding-left: 1.25rem; }
-    button, textarea { font: inherit; }
-    button { border: 0; border-radius: .55rem; padding: .7rem 1rem; background: #075985; color: #fff; font-weight: 650; cursor: pointer; }
-    button:hover { background: #06466a; }
-    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #087ca8; outline-offset: 3px; }
-    textarea { width: 100%; min-height: 6rem; border: 1px solid #aebfc8; border-radius: .45rem; padding: .65rem; }
-    a { color: #075985; text-underline-offset: .15em; }
-    .muted { color: #445b6b; }
-    .error { color: #842626; }
-    #qr { display: none; margin-top: .75rem; }
-    #signed-out > p { font-size: 1.1em; text-align: center; }
-    #signed-out ul { list-style: none; padding-left: 0; text-align: center; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0.25rem;
+      font-size: 1.7953125rem;
+    }
+
+    main {
+      width: min(100%, 54rem);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: -1 0 .05rem;
+      font-size: clamp(4.164296875rem, 9.24765625vw, 4.23033203125rem);
+      line-height: 1.2;
+      color: #ff7700;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 .5rem;
+      font-size: 1.974609375rem;
+    }
+
+    p {
+      margin: .5rem 0 1rem;
+    }
+
+    ul {
+      margin: .25rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    button, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: .55rem;
+      padding: .7rem 1rem;
+      background: #075985;
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #06466a;
+    }
+
+    button:focus-visible, a:focus-visible, textarea:focus-visible {
+      outline: 3px solid #087ca8;
+      outline-offset: 3px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 6rem;
+      border: 1px solid #aebfc8;
+      border-radius: .45rem;
+      padding: .65rem;
+    }
+
+    a {
+      color: #075985;
+      text-underline-offset: .15em;
+    }
+
+    .muted {
+      color: #445b6b;
+    }
+
+    .error {
+      color: #842626;
+    }
+
+    #qr {
+      display: none;
+      margin-top: .75rem;
+    }
+
+    #signed-out > p {
+      font-size: 1.1em;
+      text-align: center;
+    }
+
+    #signed-out ul {
+      list-style: none;
+      padding-left: 0;
+      text-align: center;
+    }
+
     #signed-out li a[href="./launch.html"] {
       display: inline-block;
       margin-top: .5rem;
@@ -44,7 +125,11 @@
       font-weight: 650;
       text-decoration: none;
     }
-    #signed-out li a[href="./launch.html"]:hover { background: #06466a; }
+
+    #signed-out li a[href="./launch.html"]:hover {
+      background: #06466a;
+    }
+
     #record > section, #signed-out {
       margin-top: 1rem;
       padding: clamp(1rem, 4vw, 1.5rem);
@@ -53,7 +138,11 @@
       background: #fff;
       box-shadow: 0 5px 16px rgb(23 50 74 / 6%);
     }
-    h1 + #signed-out { margin-top: 0; }
+
+    h1 + #signed-out {
+      margin-top: 0;
+    }
+
     #record > section > section {
       margin-top: 1rem;
       padding: 1rem;
@@ -61,6 +150,7 @@
       border-radius: .7rem;
       background: #f8fbfc;
     }
+
     body:has(#signed-out:not([hidden])) main {
       position: fixed;
       top: 50%;
@@ -70,6 +160,7 @@
       max-height: calc(100vh - 2rem);
       overflow-y: auto;
     }
+
     #signed-out:not([hidden]) {
       position: static;
       transform: none;
@@ -79,16 +170,40 @@
       overflow: visible;
     }
 
-    #signed-out { border-width: 2.5px; }
-    #identity { margin-bottom: 0; font-size: 1em; }
-    #allergies-title { color: #960018; }
-    #record > p:last-child { margin: 1rem 0 0; }
-    [hidden] { display: none !important; }
+    #signed-out {
+      border-width: 2.5px;
+    }
+
+    #identity {
+      margin-bottom: 0;
+      font-size: 1em;
+    }
+
+    #allergies-title {
+      color: #960018;
+    }
+
+    #record > p:last-child {
+      margin: 1rem 0 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
     @media (max-width: 30rem) {
-      body { padding: .75rem; font-size: 1.05rem; }
-      h1 { font-size: 1.85rem; }
-      h2 { font-size: 1.25rem; }
-      #signed-out { padding: 1rem; }
+      body {
+        padding: .75rem;
+        font-size: 1.05rem;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+      #signed-out {
+        padding: 1rem;
+      }
     }
   </style>
 </head>
@@ -96,7 +211,10 @@
   <main>
     <h1>My Medication Tracker</h1>
     <section id="signed-out">
-      <p>Welcome to My Medication Tracker! Click the Sign in link below to access your medications and get started. This app also includes an International Patient Summary and a scannable SMART Health Link.</p>
+      <p>
+        Welcome to My Medication Tracker! Click the Sign in link below to access your medications and get
+        started. This app also includes an International Patient Summary and a scannable SMART Health Link.
+      </p>
         <p>Sign in links to FHIR sandbox patient records for demo purposes.</p>
       <ul>
         <li><a href="./launch.html">Sign in</a></li>
@@ -132,7 +250,10 @@
 
       <section class="card-section">
         <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
+        <p class="muted">
+          Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can
+          scan right away.
+        </p>
         <p><button id="share" type="button">Create health link</button></p>
         <p id="share-status" class="muted"></p>
         <textarea id="share-link" hidden readonly></textarea>
