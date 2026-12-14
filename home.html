@@ -90,12 +90,17 @@
       .year-calendar { grid-template-columns: 1fr; }
     }
     @media (max-width: 34rem) {
+      body { font-size: 1.05rem; }
+      h1 { font-size: 1.85rem; }
+      h2, #medications-title, #daily-title, #weekly-title { font-size: 1.25rem; }
+      .eyebrow { font-size: 1rem; }
       .page-heading { flex-wrap: wrap; }
       .medication-entry { flex-wrap: wrap; }
-      .frequency-picker { align-self: flex-start; }
-      .medications li, .checklist-label { font-size: 1.1rem; }
+      .frequency-picker { align-self: flex-start; font-size: 1.05rem; }
+      .medications li, .checklist-label { font-size: 1.2rem; }
+      .taken-date { font-size: 1rem; }
       .schedule-actions { align-items: stretch; flex-direction: column; }
-      .schedule-actions > *, .schedule-actions h2 .edit-schedule-toggle { width: 100%; font-size: 1.1rem; text-align: center; }
+      .schedule-actions > *, .schedule-actions h2 .edit-schedule-toggle { width: 100%; font-size: 1.05rem; text-align: center; }
     }
     .status { margin: .75rem 0 0; padding: .75rem 1rem; border-left: 4px solid #526c7a; background: #f1f6f8; }
     .error { border-left-color: #842626; background: #fff2f0; color: #5b1717; }
