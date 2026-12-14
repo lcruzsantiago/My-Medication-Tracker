@@ -171,6 +171,7 @@
       assignments: Object.create(null),
       dailyTaken: Object.create(null),
       weeklyTaken: Object.create(null),
+      twiceDailyTaken: Object.create(null),
       dailyExpected: Object.create(null),
       weeklyExpected: Object.create(null)
     };
@@ -217,7 +218,7 @@
       if (!select.matches(".frequency-select")) return;
       var item = select.closest("li");
       var medicationId = item.getAttribute("data-medication-id");
-      if (select.value === "daily" || select.value === "weekly") {
+      if (select.value === "daily" || select.value === "twice-daily" || select.value === "weekly") {
         medicationSchedule.assignments[medicationId] = select.value;
       } else {
         delete medicationSchedule.assignments[medicationId];
@@ -330,6 +331,12 @@
             ? value.filter(function (date) { return typeof date === "string"; })
             : typeof value === "string" ? [value] : [];
         });
+        var twiceDailyTaken = Object.create(null);
+        Object.keys(saved.twiceDailyTaken || {}).forEach(function (medicationId) {
+          var records = saved.twiceDailyTaken[medicationId];
+          twiceDailyTaken[medicationId] = Array.isArray(records)
+            ? records.filter(function (record) { return record && typeof record.date === "string"; }) : [];
+        });
         var weeklyTaken = Object.create(null);
         Object.keys(saved.weeklyTaken || {}).forEach(function (medicationId) {
           var value = saved.weeklyTaken[medicationId];
@@ -341,6 +348,7 @@
           assignments: Object.assign(Object.create(null), saved.assignments || {}),
           dailyTaken: dailyTaken,
           weeklyTaken: weeklyTaken,
+          twiceDailyTaken: twiceDailyTaken,
           dailyExpected: Object.assign(Object.create(null), saved.dailyExpected || {}),
           weeklyExpected: Object.assign(Object.create(null), saved.weeklyExpected || {})
         };
@@ -349,6 +357,7 @@
           assignments: Object.create(null),
           dailyTaken: Object.create(null),
           weeklyTaken: Object.create(null),
+          twiceDailyTaken: Object.create(null),
           dailyExpected: Object.create(null),
           weeklyExpected: Object.create(null)
         };
@@ -367,7 +376,7 @@
     }
 
     // Builds the small side menu for a medication from its name and saved frequency.
-    // The user sees a Daily or Weekly choice next to the medication box.
+    // The user sees Once daily, Twice daily, or Weekly choices next to the medication box.
     function createFrequencyPicker(request, index) {
       var medicationId = medicationIdentifier(request, index);
       var name = medicationName(request);
@@ -386,12 +395,12 @@
       label.textContent = "Schedule";
       var select = document.createElement("select");
       select.className = "frequency-select";
-      select.setAttribute("aria-label", "Choose Daily or Weekly for " + name);
+      select.setAttribute("aria-label", "Choose Once daily, Twice daily or Weekly for " + name);
       var prompt = document.createElement("option");
       prompt.value = "";
       prompt.textContent = "Choose";
       select.appendChild(prompt);
-      [["daily", "Daily"], ["weekly", "Weekly"]].forEach(function (choice) {
+      [["daily", "Once daily"], ["twice-daily", "Twice daily"], ["weekly", "Weekly"]].forEach(function (choice) {
         var option = document.createElement("option");
         option.value = choice[0];
         option.textContent = choice[1];
@@ -424,13 +433,18 @@
 
     // Renders the medications assigned to one schedule and checks their saved date or week.
     // The user sees a checkbox for each medication and a date after marking it taken.
+    // Renders the medications assigned to the Daily or Weekly list and shows their saved check state.
+    // The user sees first and second dose times for Twice daily items and a completion message when all are done.
     function renderScheduleList(frequency, listId, emptyId, completeId) {
       var list = document.getElementById(listId);
       var empty = document.getElementById(emptyId);
       var complete = document.getElementById(completeId);
       list.textContent = "";
       var assigned = currentMedications.filter(function (request, index) {
-        return medicationSchedule.assignments[medicationIdentifier(request, index)] === frequency;
+        var assignment = medicationSchedule.assignments[medicationIdentifier(request, index)];
+        return frequency === "daily"
+          ? assignment === "daily" || assignment === "twice-daily"
+          : assignment === frequency;
       });
       empty.hidden = assigned.length > 0;
       list.hidden = assigned.length === 0;
@@ -441,11 +455,13 @@
       assigned.forEach(function (request) {
         var index = currentMedications.indexOf(request);
         var medicationId = medicationIdentifier(request, index);
-        var record = frequency === "daily"
-          ? medicationSchedule.dailyTaken[medicationId]
-          : medicationSchedule.weeklyTaken[medicationId];
+        var isTwiceDaily = frequency === "daily"
+          && medicationSchedule.assignments[medicationId] === "twice-daily";
+        var doseRecord = isTwiceDaily ? twiceDailyRecord(medicationId, today) : null;
         var checked = frequency === "daily"
-          ? isDailyTakenOn(medicationId, today)
+          ? isTwiceDaily
+            ? Boolean(doseRecord && doseRecord.firstTakenAt && doseRecord.secondTakenAt)
+            : isDailyTakenOn(medicationId, today)
           : Boolean(weeklyTakenRecord(medicationId, week));
         if (!checked) allDone = false;
 
@@ -465,8 +481,11 @@
           checkbox.className = "schedule-checkbox";
           checkbox.checked = checked;
           checkbox.setAttribute("data-medication-id", medicationId);
-          checkbox.setAttribute("data-frequency", frequency);
-          checkbox.setAttribute("aria-label", "Mark " + medicationName(request) + " as taken");
+          checkbox.setAttribute("data-frequency", isTwiceDaily ? "twice-daily" : frequency);
+          checkbox.setAttribute("aria-label", isTwiceDaily
+            ? "Mark the " + (doseRecord && doseRecord.firstTakenAt && !doseRecord.secondTakenAt ? "second" : "first")
+              + " dose of " + medicationName(request) + " as taken"
+            : "Mark " + medicationName(request) + " as taken");
           var name = document.createElement("span");
           name.textContent = medicationName(request);
           label.appendChild(checkbox);
@@ -474,18 +493,40 @@
           item.appendChild(label);
         }
 
-        var weekRecord = frequency === "weekly" ? weeklyTakenRecord(medicationId, week) : null;
-        var takenDate = frequency === "daily" ? (checked ? today : "") : weekRecord && weekRecord.date;
-        if (checked && takenDate) {
-          var time = document.createElement("time");
-          time.className = "taken-date";
-          time.dateTime = takenDate;
-          time.textContent = "Taken: " + formatScheduleDate(takenDate);
-          item.appendChild(time);
+        if (isTwiceDaily) {
+          if (doseRecord && doseRecord.firstTakenAt) {
+            item.appendChild(createDoseTime("First dose taken: ", doseRecord.firstTakenAt));
+          }
+          if (doseRecord && doseRecord.secondTakenAt) {
+            item.appendChild(createDoseTime("Second dose taken: ", doseRecord.secondTakenAt));
+          }
+        } else {
+          var weekRecord = frequency === "weekly" ? weeklyTakenRecord(medicationId, week) : null;
+          var takenDate = frequency === "daily" ? (checked ? today : "") : weekRecord && weekRecord.date;
+          if (checked && takenDate) {
+            var time = document.createElement("time");
+            time.className = "taken-date";
+            time.dateTime = takenDate;
+            time.textContent = "Taken: " + formatScheduleDate(takenDate);
+            item.appendChild(time);
+          }
         }
         list.appendChild(item);
       });
       complete.hidden = editingSchedule || !allDone;
+    }
+
+    // Creates a timestamp label for one dose.
+    // The user sees the dose name followed by its local date and time.
+    function createDoseTime(label, timestamp) {
+      var time = document.createElement("time");
+      time.className = "taken-date";
+      time.dateTime = timestamp;
+      time.textContent = label + new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date(timestamp));
+      return time;
     }
 
     // Removes a medication from its Daily or Weekly assignment when Edit Medication Schedule is active.
@@ -515,6 +556,23 @@
         if (checkbox.checked) dailyDates.push(today);
         if (dailyDates.length) medicationSchedule.dailyTaken[medicationId] = dailyDates;
         else delete medicationSchedule.dailyTaken[medicationId];
+      } else if (frequency === "twice-daily") {
+        var doseRecords = medicationSchedule.twiceDailyTaken[medicationId] || [];
+        var doseRecord = doseRecords.filter(function (record) { return record.date === today; })[0];
+        if (checkbox.checked) {
+          var timestamp = new Date().toISOString();
+          if (!doseRecord) {
+            doseRecords.push({ date: today, firstTakenAt: timestamp });
+          } else if (!doseRecord.firstTakenAt) {
+            doseRecord.firstTakenAt = timestamp;
+          } else if (!doseRecord.secondTakenAt) {
+            doseRecord.secondTakenAt = timestamp;
+          }
+        } else if (doseRecord && doseRecord.secondTakenAt) {
+          delete doseRecord.secondTakenAt;
+        }
+        if (doseRecords.length) medicationSchedule.twiceDailyTaken[medicationId] = doseRecords;
+        else delete medicationSchedule.twiceDailyTaken[medicationId];
       } else if (frequency === "weekly") {
         var weeklyRecords = medicationSchedule.weeklyTaken[medicationId] || [];
         weeklyRecords = weeklyRecords.filter(function (record) { return record.week !== week; });
@@ -578,12 +636,15 @@
     // It reads the current MedicationRequest list and saved assignments for the calendar and checklists.
     function currentExpectedItems(frequency) {
       return currentMedications.filter(function (request, index) {
-        return medicationSchedule.assignments[medicationIdentifier(request, index)] === frequency;
+        var assignment = medicationSchedule.assignments[medicationIdentifier(request, index)];
+        return assignment === frequency || (frequency === "daily" && assignment === "twice-daily");
       }).map(function (request) {
         var actualIndex = currentMedications.indexOf(request);
+        var medicationId = medicationIdentifier(request, actualIndex);
         return {
-          id: medicationIdentifier(request, actualIndex),
-          name: medicationName(request)
+          id: medicationId,
+          name: medicationName(request),
+          frequency: medicationSchedule.assignments[medicationId]
         };
       });
     }
@@ -593,6 +654,15 @@
     function isDailyTakenOn(medicationId, dateKey) {
       var dates = medicationSchedule.dailyTaken[medicationId] || [];
       return Array.isArray(dates) && dates.indexOf(dateKey) !== -1;
+    }
+
+    // Finds the saved first and second dose times for a twice-daily medication on one date.
+    // The user sees each dose time in the Daily Medications list and calendar history.
+    function twiceDailyRecord(medicationId, dateKey) {
+      var records = medicationSchedule.twiceDailyTaken[medicationId] || [];
+      return Array.isArray(records) ? records.filter(function (record) {
+        return record && record.date === dateKey;
+      })[0] || null : null;
     }
 
     // Finds whether a weekly medication was marked during a specified ISO week.
@@ -622,13 +692,24 @@
       return currentExpectedItems("weekly");
     }
 
-    // Checks whether every expected daily medication was marked on one date.
-    // It reads the date's expected list and dailyTaken history to color a completed calendar day orange.
+    // Checks whether every expected daily medication dose was marked on one date.
+    // The user sees an orange calendar day only after both doses of twice-daily medicines are recorded.
     function isDailyComplete(dateKey) {
       var expected = expectedItemsForDay(dateKey);
       return expected.length > 0 && expected.every(function (item) {
-        return isDailyTakenOn(item.id || item, dateKey);
+        return isExpectedDailyItemTaken(item, dateKey);
       });
+    }
+
+    // Checks a saved daily schedule item, requiring two timestamps when its frequency is twice daily.
+    // It reads dailyTaken or twiceDailyTaken so the calendar and selected-date summary show completion correctly.
+    function isExpectedDailyItemTaken(item, dateKey) {
+      var medicationId = item && item.id ? item.id : item;
+      if (item && item.frequency === "twice-daily") {
+        var record = twiceDailyRecord(medicationId, dateKey);
+        return Boolean(record && record.firstTakenAt && record.secondTakenAt);
+      }
+      return isDailyTakenOn(medicationId, dateKey);
     }
 
     // Checks whether every expected weekly medication was marked during one ISO week.
@@ -751,7 +832,7 @@
       ));
       var weeklyExpected = expectedItemsForWeek(weekKey);
       addCalendarHistoryGroup(details, "Daily medications", dailyExpected, function (item) {
-        return isDailyTakenOn(item.id || item, dateKey);
+        return isExpectedDailyItemTaken(item, dateKey);
       });
       addCalendarHistoryGroup(details, "Weekly medications", weeklyExpected, function (item) {
         return Boolean(weeklyTakenRecord(item.id || item, weekKey));
