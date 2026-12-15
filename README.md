@@ -84,9 +84,9 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
 
 1. The patient opens the app and clicks sign in in `index.html` through these lines of code: 
 
-     ` <ul>
+  ` <ul>
         <li><a href="./launch.html">Sign in</a></li>
-      </ul> `
+    </ul> `
 
 2. Once in `launch.html` the program uses indicates to the sandbox that this app is launching from a patient app through these lines of code: 
 
