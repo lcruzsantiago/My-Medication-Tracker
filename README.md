@@ -4,7 +4,7 @@
 
 ## 💡 Highlights
 
-- My Medication Tracker is a demo application which uses synthetic patient data.
+- My Medication Tracker is a patient facing SMART application which uses synthetic patient data.
 - The app uses a Patient Standalone Launch Mode.
 - The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources.
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources.
