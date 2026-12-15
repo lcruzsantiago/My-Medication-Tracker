@@ -4,11 +4,11 @@ My Medication Tracker is an application created for patients to help them avoid 
 
 ## 💡 Highlights
 
-- My Medication Tracker is currently a demo
-- The app uses a Patient Standalone Launch Mode 
-- The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources
-- The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources
-- The app uses the authorized resources in order to allow patients to view their medications and create a International Patient Summary with SMART Health Link.
+- My Medication Tracker is currently a demo.
+- The app uses a Patient Standalone Launch Mode.
+- The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources.
+- The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources.
+- The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary with SMART Health Link.
 
 ## 📌 Launch instructions
 
@@ -64,17 +64,87 @@ The app requests to read a patient's:
 
 ### How the app requests these resources
 
-The app requests these resources in the scope of the app's authorization request. FHIR.oauth2.authorize contains each part of the authorization request: the clientid, the scope, the redirectUri and the issuer or iss which is the SMART health IT sandbox. 
+The app requests these resources in the scope of the app's authorization request. `FHIR.oauth2.authorize` contains each part of the authorization request: the clientid, the scope, the redirectUri and the issuer or `iss` which is the SMART health IT sandbox. 
 
 ### The relationships between the app and requested resources 
 
-The app sends the authorization request with the defined scope. Each requested resource has a .read after the resource which shows that the app will only view the requested resources without editing them. 
+The app sends the authorization request with the defined scope. Each requested resource has a `.read` after the resource which shows that the app will only view the requested resources without editing them. 
 
 ### App use of returned data
 
 The app requests resources in order to read the medications listed in a patient's record and to create an international health summary. 
 
 ## Requirement 3
+
+### The SMART workflow
+
+This app uses a SMART on FHIR workflow in order to authenticate the user's identity and authorize the app to read the user's patient resources. As this app uses a sandbox server only synthetic patient data is used for this workflow. 
+
+### The SMART workflow configuration and authorization workflow
+
+1. The patient opens the app and clicks sign in in `index.html` through these lines of code: 
+
+     ` <ul>
+        <li><a href="./launch.html">Sign in</a></li>
+      </ul> `
+
+2. Once in `launch.html` the program uses indicates to the sandbox that this app is launching from a patient app through these lines of code: 
+
+`   var launchOptions = [
+      3, "", "", "AUTO",
+      0, 0, 0,
+      "", "", "", "", "", "", "",
+      0, 1, ""
+    ];  `
+
+ `   var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+      + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
+      + "/fhir";
+`
+3. The user is redirected to the SMART health IT sandbox through `FHIR.oauth2.authorize`.
+
+This code also sends the information needed for the app's authorization request, the clientid, scope, redirectURi and iss:
+
+  `  FHIR.oauth2.authorize({
+      clientId: "my_web_app",
+      scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
+      redirectUri: "home.html",
+      iss: sandboxIss
+}) `
+
+4. Once the user chooses to allow the app to read the requested scopes the user is redirected to the app's `home.html` page with the access code from the SMART sandbox. This access code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested scopes then an error is presented. 
+
+5. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox and reads the patient resource to next view the patient's name and medication request resources. 
+
+  `  FHIR.oauth2.ready()
+      .then(function (client) {
+        return client.patient.read()`
+
+The index.html page also uses a FHIR.oauth2.ready() function to read each requested scope and create an International Patient Health Summary with QR code and health link:
+
+`    FHIR.oauth2.ready()
+      .then(loadSummary)
+      .then(showSummary)
+`
+
+`
+
+    function loadSummary(client) {
+      var id = client.patient.id;
+      return Promise.all([
+        client.patient.read(),
+        search(client, "Condition", id),
+        search(client, "AllergyIntolerance", id),
+        search(client, "MedicationRequest", id),
+        search(client, "Immunization", id),
+        search(client, "Observation", id)
+      ]).
+
+`
+
+### Library information
+
+The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs.smarthealthit.org/client-js/) library which is used for functions such as the FHIR.oauth2.authorize() function. 
 
 ## Requirement 4
 
