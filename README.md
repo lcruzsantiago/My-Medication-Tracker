@@ -67,7 +67,7 @@ Additional Changes to the starter app include:
 
 ## Requirement 2: FHIR data retrieval and use
 
-### The resources the app requests
+### Resources the app requests
 
 The app requests to read a patient's:
 - Condition
@@ -80,7 +80,7 @@ The app requests to read a patient's:
 
 The app requests these resources in the scope of the app's authorization request. `FHIR.oauth2.authorize` contains each part of the authorization request: the clientid, the scope, the redirectUri and the issuer or `iss` which is the SMART health IT sandbox. 
 
-### The relationships between the app and requested resources 
+### Relationships between app and requested resources 
 
 The app sends the authorization request with the defined scope. Each requested resource has a `.read` after the resource which shows that the app will only view the requested resources without editing them. 
 
@@ -180,7 +180,7 @@ There are several sections of the app which might handle missing information.
 
 ## Requirement 5: Responsible development
 
-### How the app uses synthetic data
+### App use of synthetic data
 
 The app exclusively uses synthetic patient data hosted on the SMART health IT sandbox. The app uses this data to demonstrate the app's features. 
 
@@ -188,7 +188,7 @@ The app exclusively uses synthetic patient data hosted on the SMART health IT sa
 
 The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. 
 
-### The app's implementation limitations
+### App Implementation limitations
 
 What the app does not currently do:
 
