@@ -133,12 +133,6 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
       var id = client.patient.id;
       return Promise.all([
         client.patient.read(),
-        search(client, "Condition", id),
-        search(client, "AllergyIntolerance", id),
-        search(client, "MedicationRequest", id),
-        search(client, "Immunization", id),
-        search(client, "Observation", id)
-      ]).
 
 `
 
