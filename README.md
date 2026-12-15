@@ -139,6 +139,20 @@ The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs
 
 ## Requirement 4
 
+### App presentation of information
+
+The app provides descriptions of each main feature in the app.
+
+### Handling missing data and communication of data limitations
+
+There are several sections of the app which might handle missing information. 
+
+- If a patient does not have any listed medications from their medicationrequest resource the app will state: No current medications were found.
+
+- If the app does not have prior medication tracking history for the patient this is described to the patient within the Medication history section of the app.
+
+- If the app does not have data for a section of the health summary the app will state that there was no recorded information for the section with missing information.
+
 ## Requirement 5
 
 ## Requirement 6
