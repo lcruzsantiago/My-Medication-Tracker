@@ -40,14 +40,6 @@ A successful launch will show the selected patient's name at the top of the scre
 | `.nojekyll` | Serves the files as-is on GitHub Pages. |
 | `README.md` | Publishing instructions and how to sign in. |
 
-## Pages 
-
-| Page | Default GitHub Pages URL |
-| --- | --- |
-| App, after sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/` |
-| Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
-| Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
-
 
 ## Requirement 1: Working app and clear purpose
 
