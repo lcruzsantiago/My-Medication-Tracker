@@ -1,5 +1,7 @@
 # **My Medication Tracker**, a SMART Patient App 
 
+## ℹ️ Overview
+
 **My Medication Tracker** is a demo application created to help patients avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
 
 ## 💡 Highlights
@@ -195,6 +197,9 @@ This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *
 
 
 ### References
+- [fhirclient](./https://docs.smarthealthit.org/client-js/)
+- [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
+- [Break the Code](https://info.hl7.org/break-the-code)
 
 
 
