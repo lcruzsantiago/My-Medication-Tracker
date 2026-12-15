@@ -1,6 +1,6 @@
 # *My Medication Tracker*, a SMART Patient App 
 
-My Medication Tracker is a demo application created for patients to help them avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
+My Medication Tracker is a demo application created to help patients avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
 
 ## 💡 Highlights
 
