@@ -130,7 +130,8 @@ This code also sends the information needed for the app's authorization request,
       scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read     patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
       redirectUri: "home.html",
       iss: sandboxIss
-}) ```
+})
+```
 
 4. Once the user chooses to allow the app to read the requested scopes the user is redirected to the app's `home.html` page with the access code from the SMART sandbox. This access code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested scopes then an error is presented. 
 
