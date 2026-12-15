@@ -29,7 +29,7 @@ My Medication Tracker is a demo application created to help patients avoid missi
 
 A successful launch will show the selected patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
 
-## Requirement 1
+## Requirement 1: Working app and clear purpose
 
 ### App purpose
 
@@ -51,7 +51,7 @@ Additional Changes to the starter app include:
 
 - Added graphic user interface across each page of the app through added background, buttons and boxes surrounding text. 
 
-## Requirement 2
+## Requirement 2: FHIR data retrieval and use
 
 ### The resources the app requests
 
@@ -74,7 +74,7 @@ The app sends the authorization request with the defined scope. Each requested r
 
 The app requests resources in order to read the medications listed in a patient's record and to create an international health summary. 
 
-## Requirement 3
+## Requirement 3: SMART workflow and settings
 
 ### The SMART workflow
 
@@ -137,7 +137,7 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
 
 The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
 
-## Requirement 4
+## Requirement 4: Accurate and understandable information
 
 ### App presentation of information
 
@@ -153,9 +153,27 @@ There are several sections of the app which might handle missing information.
 
 - If the app does not have data for a section of the health summary the app will state that there was no recorded information for the section with missing information.
 
-## Requirement 5
+## Requirement 5: Responsible development
 
-## Requirement 6
+### How the app uses synthetic data
+
+The app exclusively uses synthetic patient data hosted on the SMART health IT sandbox. The app uses this data to demonstrate the app's features. 
+
+### How the app protects secrets
+
+The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. 
+
+### The app's implementation limitations
+
+What the app does not currently do:
+
+- Send medication reminders.
+- Import medication dosage frequency information.
+- Support personal use of the application.
+
+## Requirement 6: “Kill the Clipboard” feature
+
+In addition to the app's medication tracking function, it also creates an International Patient Health summary with its own SMART health link and QR code. This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patient's with the ability to share their health data with providers easily and quickly. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
 
 ## 📂 Files
