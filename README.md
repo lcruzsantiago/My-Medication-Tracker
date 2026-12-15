@@ -29,6 +29,25 @@ My Medication Tracker is a demo application created to help patients avoid missi
 
 A successful launch will show the selected patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
 
+
+## 📂 Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The first page of the App and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
+|`home.html`|  Medication tracker and schedule. |
+| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
+| `.nojekyll` | Serves the files as-is on GitHub Pages. |
+| `README.md` | Publishing instructions and how to sign in. |
+
+
+| Page | Default GitHub Pages URL |
+| --- | --- |
+| App, after sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/` |
+| Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
+| Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
+
+
 ## Requirement 1: Working app and clear purpose
 
 ### App purpose
@@ -181,28 +200,6 @@ This app was built using the starter code Smart-App repository created by Will L
 
 This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 international which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
 
-
-## 📂 Files
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | The first page of the App and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
-|`home.html`|  Medication tracker and schedule. |
-| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
-| `.nojekyll` | Serves the files as-is on GitHub Pages. |
-| `README.md` | Publishing instructions and how to sign in. |
-
-## How to publish and verify:
-
-1. Put these files, including `.nojekyll`, at the root of a GitHub project repository and push them to `main`.
-2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
-3. After deployment, open `launch.html` and sign in as a patient. The app opens `index.html` and shows the summary sections. **Create health link** encrypts the summary, hosts it on the public [SHL demo API](https://api.vaxx.link), and shows a QR code you can scan right away.
-
-| Page | Default GitHub Pages URL |
-| --- | --- |
-| App, after sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/` |
-| Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
-| Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
 
 ### References
 
