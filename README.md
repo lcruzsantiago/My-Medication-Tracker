@@ -175,6 +175,12 @@ What the app does not currently do:
 
 In addition to the app's medication tracking function, it also creates an International Patient Health summary with its own SMART health link and QR code. This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patient's with the ability to share their health data with providers easily and quickly. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
+### Acknowledgements 
+
+This app was built using the starter code Smart-App repository created by Will L and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
+
+This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 international which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
+
 
 ## 📂 Files
 
@@ -197,3 +203,9 @@ In addition to the app's medication tracking function, it also creates an Intern
 | App, after sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/` |
 | Medication tracker home | `https://lcruzsantiago.github.io/My-Medication-Tracker/home.html` |
 | Patient sign-in | `https://lcruzsantiago.github.io/My-Medication-Tracker/launch.html` |
+
+### References
+
+
+
+
