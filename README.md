@@ -36,11 +36,11 @@ A successful launch will show the selected patient's name at the top of the scre
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The first page of the App and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
-|`home.html`|  Medication tracker and schedule. |
-| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
+| `index.html` | The first page of the App. Shows an International Patient Summary and can create a SMART Health Link. |
+|`home.html`|  Medication tracker and schedule. Also the page OAuth redirects to.|
+| `launch.html` | Initiates patient standalone launch through calling `FHIR.oauth2.authorize()`. |
 | `.nojekyll` | Serves the files as-is on GitHub Pages. |
-| `README.md` | Publishing instructions and how to sign in. |
+| `README.md` | Launch instructions and app requirement explanations |
 
 
 ## Requirement 1: Working app and clear purpose
