@@ -98,28 +98,29 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
 
 1. The patient opens the app and clicks sign in in `index.html` through these lines of code: 
 
-  ``` <ul>
+  ```<ul>
         <li><a href="./launch.html">Sign in</a></li>
-    </ul> ```
+    </ul>
+  ```
 
 2. Once in `launch.html` the program uses indicates to the sandbox that this app is launching from a patient app through these lines of code: 
 
-```   var launchOptions = [
+```var launchOptions = [
       3, "", "", "AUTO",
       0, 0, 0,
       "", "", "", "", "", "", "",
       0, 1, ""
     ];  ```
 
- ```   var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+ ```var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
       + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
       + "/fhir";
-```
+  ```
 3. The user is redirected to the SMART health IT sandbox through `FHIR.oauth2.authorize`.
 
 This code also sends the information needed for the app's authorization request, the clientid, scope, redirectURi and iss:
 
-  ```  FHIR.oauth2.authorize({
+  ```FHIR.oauth2.authorize({
       clientId: "my_web_app",
       scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
       redirectUri: "home.html",
@@ -130,18 +131,19 @@ This code also sends the information needed for the app's authorization request,
 
 5. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox and reads the patient resource to next view the patient's name and medication request resources. 
 
-  ```  FHIR.oauth2.ready()
+  ```FHIR.oauth2.ready()
       .then(function (client) {
-        return client.patient.read()```
+        return client.patient.read()
+  ```
 
 The index.html page also uses a FHIR.oauth2.ready() function to read each requested scope and create an International Patient Health Summary with QR code and health link:
 
-```    FHIR.oauth2.ready()
+```FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
 ```
 
-```   function loadSummary(client) {
+```function loadSummary(client) {
       var id = client.patient.id;
       return Promise.all([
         client.patient.read(), 
