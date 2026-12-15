@@ -122,7 +122,7 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
   ```
 3. The user is redirected to the SMART health IT sandbox through `FHIR.oauth2.authorize`.
 
-This code also sends the information needed for the app's authorization request, the clientid, scope, redirectURi and iss:
+This code also sends the information needed for the app's authorization request, the clientid, scope, redirectUri and iss:
 
   ```js
     FHIR.oauth2.authorize({
