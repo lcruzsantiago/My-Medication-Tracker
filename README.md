@@ -196,7 +196,7 @@ This app was built using the starter code Smart-App repository created by Will L
 This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 international which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
 
 
-### References
+## References
 - [fhirclient](./https://docs.smarthealthit.org/client-js/)
 - [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
 - [Break the Code](https://info.hl7.org/break-the-code)
