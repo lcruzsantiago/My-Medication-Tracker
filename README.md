@@ -127,14 +127,11 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
       .then(showSummary)
 `
 
-`
-
-    function loadSummary(client) {
+`   function loadSummary(client) {
       var id = client.patient.id;
       return Promise.all([
-        client.patient.read(),
-
-`
+        client.patient.read(), 
+ `
 
 ### Library information
 
