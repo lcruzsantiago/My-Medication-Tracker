@@ -106,7 +106,8 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
 
 2. Once in `launch.html` the program uses indicates to the sandbox that this app is launching from a patient app through these lines of code: 
 
-```var launchOptions = [
+```js
+  var launchOptions = [
       3, "", "", "AUTO",
       0, 0, 0,
       "", "", "", "", "", "", "",
@@ -114,7 +115,7 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
     ];
  ```
 
- ```html
+ ```js
     var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
       + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
       + "/fhir";
@@ -123,7 +124,7 @@ This app uses a SMART on FHIR workflow in order to authenticate the user's ident
 
 This code also sends the information needed for the app's authorization request, the clientid, scope, redirectURi and iss:
 
-  ```html
+  ```js
     FHIR.oauth2.authorize({
       clientId: "my_web_app",
       scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read     patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
@@ -135,7 +136,7 @@ This code also sends the information needed for the app's authorization request,
 
 5. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox and reads the patient resource to next view the patient's name and medication request resources. 
 
-  ```html
+  ```js
       FHIR.oauth2.ready()
       .then(function (client) {
         return client.patient.read()
@@ -143,13 +144,13 @@ This code also sends the information needed for the app's authorization request,
 
 The index.html page also uses a FHIR.oauth2.ready() function to read each requested scope and create an International Patient Health Summary with QR code and health link:
 
-```html
+```js
       FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
 ```
 
-```html
+```js
       function loadSummary(client) {
       var id = client.patient.id;
       return Promise.all([
