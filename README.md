@@ -20,9 +20,9 @@ My Medication Tracker is a demo application created to help patients avoid missi
 ### ✅ Steps
 
 1. Click this link to enter My Medication Tracker: https://lcruzsantiago.github.io/My-Medication-Tracker/
-2. Click the Sign in button
-3. Select a synthetic patient case and click Login
-4. Click Approve
+2. Click the Sign in button.
+3. Select a synthetic patient case and click Login.
+4. Click Approve.
 5. If the synthetic patient which was selected had medications listed in the patient's EHR then the medication tracker will show a list of these medications.
    
 ### 🎉 A successful launch
