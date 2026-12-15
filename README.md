@@ -188,7 +188,7 @@ The app exclusively uses synthetic patient data hosted on the SMART health IT sa
 
 The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. 
 
-### App Implementation limitations
+### App implementation limitations
 
 What the app does not currently do:
 
