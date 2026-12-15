@@ -175,7 +175,7 @@ What the app does not currently do:
 
 In addition to the app's medication tracking function, it also creates an International Patient Health summary with its own SMART health link and QR code. This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patient's with the ability to share their health data with providers easily and quickly. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
-### Acknowledgements 
+## Acknowledgements 
 
 This app was built using the starter code Smart-App repository created by Will L and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
 
