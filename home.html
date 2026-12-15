@@ -382,7 +382,7 @@
       margin: 0;
     }
 
-    .schedule-actions > .edit-schedule-toggle {
+    .schedule-actions .edit-schedule-toggle {
       font-size: 1.72125rem;
     }
 
@@ -461,6 +461,9 @@
     }
 
     @media (max-width: 34rem) {
+      html {
+        zoom: 0.9;
+      }
       body {
         font-size: 1.05rem;
       }
@@ -484,7 +487,7 @@
         font-size: 1.05rem;
       }
       .medications li, .checklist-label {
-        font-size: 1.2rem;
+        font-size: 1.35rem;
       }
       .taken-date {
         font-size: 1rem;
@@ -495,7 +498,9 @@
       }
       .schedule-actions > *, .schedule-actions h2 .edit-schedule-toggle {
         width: 100%;
-        font-size: 1.05rem;
+      }
+      .schedule-actions .edit-schedule-toggle {
+        font-size: 1.1rem;
         text-align: center;
       }
     }
