@@ -63,7 +63,7 @@ The changes from the starter app is added functionality in being able to track m
 - A way to indicate which medications have been taken on that date.
 - A way to view past taken medications.
   
-Additional Changes to the starter app include:
+Additional changes to the starter app include:
 
 - Added graphic user interface across each page of the app through added background, buttons and boxes surrounding text. 
 
