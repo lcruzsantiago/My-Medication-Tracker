@@ -172,8 +172,8 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
 | Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID which allows the user to select a patient. It differs from an access token as it does not allow the app to read FHIR resources.|
 | Scopes | `launch/patient` signifies that the app will use patient launch. `openid` specifies the use of the OpenID standard for authentication of user identity.`fhirUser` used with openid for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` requests to read five resources from the patient's EHR.|
 | Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
-| Starting authorization FHIR.oath2.authorize() | This function within launch.html begins the authorization process through sending an authorization request. |
-| Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through using the authorization code provided after redirect for an access token to read resources from patient's EHR. |
+| Starting authorization FHIR.oath2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
+| Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through using the authorization code provided after redirect for an access token to read resources from patient's EHR. This function is also used within index.html to read the requested resources and create an International Patient Summary.|
 
 ### Library information
 
@@ -221,7 +221,7 @@ In addition to the app's medication tracking function, it also creates an Intern
 
 This app was built using the starter code Smart-App repository created by Will L [samoanGuy7](https://github.com/samoanGuy7) and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
 
-This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 international which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
+This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 International which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
 
 
 ## References
