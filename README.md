@@ -139,7 +139,9 @@ This code also sends the information needed for the app's authorization request,
 
 5. The user is redirected to the app's `home.html` page with the access code from the SMART sandbox. This access code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested scopes then an error is presented. 
 
-6. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox and reads the patient resource to next view the patient's name and medication request resources. 
+6. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox.
+
+7. App uses access token to read the patient resource to next show the patient's name and read the patient's medication request resources. 
 
   ```js
       FHIR.oauth2.ready()
@@ -168,10 +170,10 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
 | Launch type | My Medication Tracker uses the patient standalone launch flow. It starts with `FHIR.oauth2.authorize()`. Server information comes from the code starting with  ```js var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" ``` and launch context come from the code starting with `var launchOptions = [ 3, "", "", "AUTO",`|
 |FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. The following code within the authorization request communicates with the server that it is a patient launch (launch/patient),  `scope: "launch/patient openid fhirUser`|
 | Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID which allows the user to select a patient. It differs from an access token as it does not allow the app to read FHIR resources.|
-| Scopes | Serves the files as-is on GitHub Pages. |
-| Redirect URI | |
-| Starting authorization FHIR.oath2.authorize() |  |
-| Completing authorization | |
+| Scopes | `launch/patient` signifies that the app will use patient launch. `openid` specifies the use of the OpenID standard for authentication of user identity.`fhirUser` used with openid for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` requests to read five resources from the patient's EHR.|
+| Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
+| Starting authorization FHIR.oath2.authorize() | This function within launch.html begins the authorization process through sending an authorization request. |
+| Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through using the authorization code provided after redirect for an access token to read resources from patient's EHR. |
 
 ### Library information
 
@@ -217,7 +219,7 @@ In addition to the app's medication tracking function, it also creates an Intern
 
 ## Acknowledgements 
 
-This app was built using the starter code Smart-App repository created by Will L and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
+This app was built using the starter code Smart-App repository created by Will L [samoanGuy7](https://github.com/samoanGuy7) and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
 
 This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 international which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
 
@@ -226,6 +228,8 @@ This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *
 - [fhirclient](./https://docs.smarthealthit.org/client-js/)
 - [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
 - [Break the Code](https://info.hl7.org/break-the-code)
+- [Additional information on app launch and authorization](https://hl7.org/fhir/smart-app-launch/app-launch.html)
+- [Additional information on app launch and scopes](https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html)
 
 
 
