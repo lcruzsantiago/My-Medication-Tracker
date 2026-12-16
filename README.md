@@ -169,8 +169,7 @@ The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs
 | Component | Explanation |
 | --- | --- |
 | Launch type | My Medication Tracker uses the patient standalone launch flow. It starts with `FHIR.oauth2.authorize()`. Server information comes from the code starting with  ```js var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" ``` and launch context come from the code starting with ```js var launchOptions = [ 3, "", "", "AUTO",  ```|
-|FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. The following code within the authorization request communicates with the server that it is a patient launch (launch/patient), 
- ```js scope: "launch/patient openid fhirUser ```|
+|FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. The following code within the authorization request communicates with the server that it is a patient launch (launch/patient),  ```js scope: "launch/patient openid fhirUser ```|
 | Client ID | The client ID is "my_web_app". It differs from a client secret as it is a public ID which allows the user to select a patient. It differs from an access token as it does not allow the app to read FHIR resources.|
 | Scopes | Serves the files as-is on GitHub Pages. |
 | Redirect URI | |
