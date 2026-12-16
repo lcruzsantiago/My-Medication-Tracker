@@ -16,7 +16,7 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 
 ## 📌 Launch instructions
 
-- The first link to click in order to visit the app: https://lcruzsantiago.github.io/My-Medication-Tracker/
+- The first URL to click in order to visit the app: https://lcruzsantiago.github.io/My-Medication-Tracker/
 - The app uses synthetic data from the SMART R4 FHIR sandbox, click the *Sign in* link, select a synthetic patient case, click *Login* and then *Approve* to use it in the app.
 - The app is patient facing and launches through using a patient standalone launch mode.
 - Reviewers may select any synthetic test patient case to review the app, no other values or settings are required.
