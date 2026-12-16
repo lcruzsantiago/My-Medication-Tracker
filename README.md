@@ -133,7 +133,7 @@ This code also sends the information needed for the app's authorization request,
 })
 ```
 
-4. User approves to allow the app to read the requested scopes
+4. User approves to allow the app to read the requested scopes.
 
 5. The user is redirected to the app's `home.html` page with the access code from the SMART sandbox. This access code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested scopes then an error is presented. 
 
