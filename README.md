@@ -162,9 +162,6 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
         client.patient.read(), 
  ```
 
-### Library information
-
-The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
 
 | Component | Explanation |
 | --- | --- |
@@ -175,6 +172,10 @@ The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs
 | Redirect URI | |
 | Starting authorization FHIR.oath2.authorize() |  |
 | Completing authorization | |
+
+### Library information
+
+The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
 
 ## Requirement 4: Accurate and understandable information
 
