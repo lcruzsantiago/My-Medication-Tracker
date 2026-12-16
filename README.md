@@ -219,7 +219,7 @@ In addition to the app's medication tracking function, it also creates an Intern
 
 ## Acknowledgements 
 
-This app was built using the starter code Smart-App repository created by Will L [samoanGuy7](https://github.com/samoanGuy7) and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
+This app was built upon the starter code Smart-App repository created by Will L [samoanGuy7](https://github.com/samoanGuy7) and can be found here:  https://github.com/samoanGuy7/Smart-App. This app was also created with the use of OpenAI's Codex. 
 
 This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *Break The Code* is a program led by HL7 International which helps students advance their knowledge and skills relating to HL7's FHIR standard through education and hands-on app development. Learn more about HL7’s Break The Code [here](https://info.hl7.org/break-the-code).
 
