@@ -145,6 +145,14 @@
       margin-top: 0;
     }
 
+    .summary-notice {
+      margin: .75rem 0 1rem;
+      padding: .5rem .75rem;
+      background: #fff0c2;
+      color: #513500;
+      font-weight: 600;
+    }
+
     #record > section > section {
       margin-top: 1rem;
       padding: 1rem;
@@ -231,6 +239,9 @@
     </section>
 
     <section id="record" hidden>
+      <p class="summary-notice">
+        Information presented here does not display dates for context. Click Create health link below in order to visit and view your complete health summary.
+      </p>
       <section class="card-section">
         <h2>Patient</h2>
         <p id="identity"></p>
@@ -492,6 +503,18 @@
 
     function resultLine(resource) {
       var name = codeText(resource.code) || "Result";
+      var components = Array.isArray(resource.component) ? resource.component : [];
+      var readings = components.map(function (component) {
+        var label = codeText(component.code) || "Reading";
+        var quantity = component.valueQuantity;
+        if (quantity && quantity.value != null) {
+          return label + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
+        }
+        return "";
+      }).filter(Boolean);
+
+      if (readings.length) return name + ": " + readings.join("; ");
+
       var quantity = resource.valueQuantity;
       if (quantity && quantity.value != null) {
         return name + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
