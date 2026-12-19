@@ -166,8 +166,7 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
 
 ### Diagram 
 
-![Diagram of My_Medication_Tracker_SMART_Workflow_steps](https://github.com/user-attachments/files/36520274/My_Medication_Tracker_SMART_Workflow_Diagram.pdf)
-
+![Diagram of My_Medication_Tracker_SMART_Workflow_steps](https://github.com/user-attachments/files/36577487/My_Medication_Tracker_SMART_Workflow_Diagram.pdf)
 
 | Component | Explanation |
 | --- | --- |
