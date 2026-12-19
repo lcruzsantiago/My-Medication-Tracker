@@ -232,7 +232,7 @@ This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *
 - [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
 - [Break the Code](https://info.hl7.org/break-the-code)
 - [Additional information on app launch and authorization](https://hl7.org/fhir/smart-app-launch/app-launch.html)
-- [Additional information on app launch and scopes](https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html)
+- [Additional information on app launch used to explain opened and fhiruser scopes further](https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html)
 
 
 
