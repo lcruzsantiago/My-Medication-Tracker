@@ -135,13 +135,13 @@ This code also sends the information needed for the app's authorization request,
 })
 ```
 
-4. User approves to allow the app to read the requested scopes.
+4. User approves to allow the app to read the requested FHIR resources.
 
-5. The user is redirected to the app's `home.html` page with the access code from the SMART sandbox. This access code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested scopes then an error is presented. 
+5. The user is redirected to the app's `home.html` page with the authorization code from the SMART sandbox. This authorization code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested resources then an error is presented. 
 
-6. In `home.html` the app uses the access code to receive an access token from the SMART health IT sandbox.
+6. In `home.html` the app uses the authorization code to receive an access token from the SMART health IT sandbox.
 
-7. App uses access token to read the patient resource to next show the patient's name and read the patient's medication request resources. 
+7. App uses the access token to read the patient resource to next show the patient's name and read the patient's medication request resources. 
 
   ```js
       FHIR.oauth2.ready()
