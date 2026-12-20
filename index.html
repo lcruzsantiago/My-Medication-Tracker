@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Medication Tracker | SMART Patient App</title>
@@ -8,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
  
   <!-- CSS styling for elements -->
+  
   <style>
     :root {
       color-scheme: light;
@@ -222,6 +224,9 @@
 </head>
 <body>
   <main>
+
+    <!--Text of first page viewed by user -->
+    
     <h1>My Medication Tracker</h1>
     <section id="signed-out">
       <p>
@@ -237,6 +242,8 @@
         
       </ul>
     </section>
+
+    <!-- Health summary page -->
 
     <section id="record" hidden>
       <p class="summary-notice">
@@ -286,9 +293,14 @@
     <p id="error" class="error" hidden></p>
   </main>
   <script>
+
+    // View page URL and check authorization
+    
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
+
+  // Exchange authorization code for access token and show summary
 
     FHIR.oauth2.ready()
       .then(loadSummary)
@@ -296,6 +308,8 @@
       .catch(function (error) {
         if (cameBackFromAuth) showError(error);
       });
+    
+   // Sign out
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
       event.preventDefault();
@@ -303,6 +317,8 @@
       location.href = "./";
     });
 
+   // Prepare Health link 
+     
     document.getElementById("share").addEventListener("click", function () {
       createHealthLink(summary).catch(function (error) {
         document.getElementById("share-status").textContent = error.message || String(error);
