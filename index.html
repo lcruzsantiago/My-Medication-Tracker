@@ -247,7 +247,7 @@
 
     <section id="record" hidden>
       <p class="summary-notice">
-      <em>Information presented here does not display dates for context and may not display each detail associated with a problem, allergy, medication, immunization, or result within your health summary. Click <b> Create health link </b> below in order to visit and view your complete health summary.</em>
+      <em>Dates are shown when available and may refer to different events. Some details may be omitted here. Click <b>Create health link</b> below to view your complete health summary.</em>
       </p>
       <section class="card-section">
         <h2>Patient</h2>
@@ -367,10 +367,24 @@
         patient.birthDate || "birth date not recorded",
         formatAge(patient.birthDate)
       ].join(" · ");
-      fillList("problems", data.problems, function (item) { return codeText(item.code); });
-      fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
-      fillList("medications", data.medications, medicationName);
-      fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); });
+      fillList("problems", data.problems, function (item) {
+        var onset = item.onsetDateTime || periodStart(item.onsetPeriod);
+        return onset
+          ? withDate(codeText(item.code), "Onset", onset)
+          : withDate(codeText(item.code), "Recorded", item.recordedDate);
+      });
+      fillList("allergies", data.allergies, function (item) {
+        var onset = item.onsetDateTime || periodStart(item.onsetPeriod);
+        return onset
+          ? withDate(codeText(item.code), "Onset", onset)
+          : withDate(codeText(item.code), "Recorded", item.recordedDate);
+      });
+      fillList("medications", data.medications, function (item) {
+        return withDate(medicationName(item), "Authored", item.authoredOn);
+      });
+      fillList("immunizations", data.immunizations, function (item) {
+        return withDate(codeText(item.vaccineCode), "Occurrence", item.occurrenceDateTime || item.occurrenceString);
+      });
       fillList("results", data.results, resultLine);
     }
 
@@ -517,26 +531,48 @@
         || "Medication";
     }
 
+    function periodStart(period) {
+      return period && period.start;
+    }
+
+    function withDate(name, label, date) {
+      var title = name || "Unnamed";
+      if (!date) return title + " · Date not recorded";
+      // Preserve date-only values without shifting them into another time zone.
+      return title + " · " + label + ": " + date;
+    }
+
+    function quantityText(quantity) {
+      if (!quantity || quantity.value == null) return "";
+      var unit = quantity.unit || quantity.code;
+      return String(quantity.value) + (unit ? " " + unit : "");
+    }
+
+    function observationValue(item) {
+      var quantity = quantityText(item.valueQuantity);
+      if (quantity) return quantity;
+      if (item.valueCodeableConcept) return codeText(item.valueCodeableConcept);
+      if (item.valueString != null) return item.valueString;
+      if (item.valueBoolean != null) return String(item.valueBoolean);
+      if (item.valueInteger != null) return String(item.valueInteger);
+      if (item.valueDateTime) return item.valueDateTime;
+      if (item.valueTime) return item.valueTime;
+      return "";
+    }
+
     function resultLine(resource) {
       var name = codeText(resource.code) || "Result";
       var components = Array.isArray(resource.component) ? resource.component : [];
       var readings = components.map(function (component) {
         var label = codeText(component.code) || "Reading";
-        var quantity = component.valueQuantity;
-        if (quantity && quantity.value != null) {
-          return label + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
-        }
-        return "";
-      }).filter(Boolean);
-
-      if (readings.length) return name + ": " + readings.join("; ");
-
-      var quantity = resource.valueQuantity;
-      if (quantity && quantity.value != null) {
-        return name + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
-      }
-      if (resource.valueString) return name + ": " + resource.valueString;
-      return name;
+        return label + ": " + (observationValue(component) || "Value not recorded");
+      });
+      var value = observationValue(resource);
+      if (value) readings.unshift(value);
+      var line = name + (readings.length ? ": " + readings.join("; ") : "");
+      var date = resource.effectiveDateTime || resource.effectiveInstant
+        || periodStart(resource.effectivePeriod) || resource.issued;
+      return withDate(line, "Result date", date);
     }
 
     function formatName(patient) {
