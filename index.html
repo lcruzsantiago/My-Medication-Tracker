@@ -155,6 +155,15 @@
       color: #17324a;
     }
 
+    .dated-summary-item {
+      list-style: none;
+    }
+
+    .summary-item-date {
+      font-weight: 600;
+      margin-right: .35em;
+    }
+
     #record > section > section {
       margin-top: 1rem;
       padding: 1rem;
@@ -399,7 +408,17 @@
       }
       items.forEach(function (item) {
         var li = document.createElement("li");
-        li.textContent = label(item) || "Unnamed";
+        var entry = label(item);
+        li.className = "dated-summary-item";
+        var date = document.createElement("span");
+        date.className = "summary-item-date";
+        date.textContent = entry.date;
+        var bullet = document.createElement("span");
+        bullet.setAttribute("aria-hidden", "true");
+        bullet.textContent = "• ";
+        li.appendChild(date);
+        li.appendChild(bullet);
+        li.appendChild(document.createTextNode(entry.name));
         list.appendChild(li);
       });
     }
@@ -536,10 +555,28 @@
     }
 
     function withDate(name, label, date) {
-      var title = name || "Unnamed";
-      if (!date) return title + " · Date not recorded";
-      // Preserve date-only values without shifting them into another time zone.
-      return title + " · " + label + ": " + date;
+      return {
+        name: name || "Unnamed",
+        date: date ? label + ": " + formatSummaryDate(date) : "Date not recorded"
+      };
+    }
+
+    function formatSummaryDate(value) {
+      // Format complete dates in UTC to preserve their calendar day.
+      if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        var day = new Date(value + "T00:00:00Z");
+        if (!isNaN(day.getTime())) {
+          return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(day);
+        }
+      }
+      // Show timestamps with a readable date and local time.
+      if (/^\d{4}-\d{2}-\d{2}T/.test(value)) {
+        var time = new Date(value);
+        if (!isNaN(time.getTime())) {
+          return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(time);
+        }
+      }
+      return value;
     }
 
     function quantityText(quantity) {
