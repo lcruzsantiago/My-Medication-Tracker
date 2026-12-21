@@ -88,7 +88,7 @@ The app sends the authorization request with the defined scope. Each requested r
 
 ### App use of returned data
 
-The app requests resources in order to read the medications listed in a patient's record and to create an international health summary. 
+The app requests resources in order to read the patient's name, read the patient's listed medications, and to create an International Health Summary. 
 
 ## Requirement 3: SMART workflow and settings
 
