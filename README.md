@@ -138,9 +138,9 @@ This code also sends the information needed for the app's authorization request,
 
 4. User approves to allow the app to read the requested FHIR resources.
 
-5. The user is redirected to the app's `home.html` page with the authorization code from the SMART sandbox. This authorization code allows the app to read the requested resources. If the user chooses to not allow the app to read the requested resources then an error is presented. 
+5. The user is redirected to the app's `home.html` page with the authorization code from the SMART sandbox. If the user chooses to not allow the app to read the requested resources then an error is presented. 
 
-6. In `home.html` the app exchanges the authorization code to receive an access token from the SMART health IT sandbox.
+6. In `home.html` the app exchanges the authorization code to receive an access token from the SMART health IT sandbox using `FHIR.oauth2.ready()` through fhirclient.
 
 7. App uses the access token to read the patient resource to next show the patient's name and read the patient's medication request resources. 
 
@@ -150,13 +150,8 @@ This code also sends the information needed for the app's authorization request,
         return client.patient.read()
   ```
 
-The index.html page also uses a FHIR.oauth2.ready() function to read each requested scope and create an International Patient Health Summary with QR code and health link:
+The index.html page also uses a FHIR.oauth2.ready() function to obtain authorization. `loadSummary()` and showSummary() are used to read the Patient, Conditions, Allergies, MedicationRequest, Immunizations and Observations resources and display it to the user. The app then uses these resources to create an International Patient Health Summary with QR code and health link:
 
-```js
-      FHIR.oauth2.ready()
-      .then(loadSummary)
-      .then(showSummary)
-```
 
 ```js
       function loadSummary(client) {
@@ -164,6 +159,13 @@ The index.html page also uses a FHIR.oauth2.ready() function to read each reques
       return Promise.all([
         client.patient.read(), 
  ```
+
+```js
+      FHIR.oauth2.ready()
+      .then(loadSummary)
+      .then(showSummary)
+```
+
 
 ### Diagram 
 
