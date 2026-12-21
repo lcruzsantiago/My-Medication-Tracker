@@ -138,7 +138,7 @@ This code also sends the information needed for the app's authorization request,
 
 4. User approves to allow the app to read the requested FHIR resources.
 
-5. The user is redirected to the app's `home.html` page with the authorization code from the SMART sandbox. If the user chooses to not allow the app to read the requested resources then an error is presented. 
+5. The user is redirected to the app's `home.html` page with the authorization code from the SMART sandbox. If the user chose not to allow the app authorization then an error is presented. 
 
 6. In `home.html` the app exchanges the authorization code to receive an access token from the SMART health IT sandbox using `FHIR.oauth2.ready()` through fhirclient.
 
