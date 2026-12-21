@@ -150,7 +150,7 @@ This code also sends the information needed for the app's authorization request,
         return client.patient.read()
   ```
 
-The index.html page also uses a FHIR.oauth2.ready() function to obtain authorization. `loadSummary()` and showSummary() are used to read the Patient, Conditions, Allergies, MedicationRequest, Immunizations and Observations resources and display it to the user. The app then uses these resources to create an International Patient Health Summary with QR code and health link:
+The index.html page also uses a FHIR.oauth2.ready() function to obtain authorization. `loadSummary()` and `showSummary()` are used to read the Patient, Conditions, Allergies, MedicationRequest, Immunizations and Observations resources and display it to the user. The app can then use these resources to create an encrypted International Patient Health Summary with QR code and health link:
 
 
 ```js
@@ -175,11 +175,11 @@ The index.html page also uses a FHIR.oauth2.ready() function to obtain authoriza
 | --- | --- |
 | Launch type | My Medication Tracker uses the patient standalone launch flow. It starts with `FHIR.oauth2.authorize()`. Server information comes from the code starting with  ```js var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" ``` and launch context come from the code starting with `var launchOptions = [ 3, "", "", "AUTO",`|
 |FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. The following code within the authorization request communicates with the server that it is a patient launch (launch/patient),  `scope: "launch/patient openid fhirUser`|
-| Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID which allows the user to select a patient. It differs from an access token as it does not allow the app to read FHIR resources.|
-| Scopes | `launch/patient` signifies that the app will use patient launch. `openid` specifies the use of the OpenID standard for authentication of user identity.`fhirUser` used with openid for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` requests to read five resources from the patient's EHR.|
+| Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID of the app. It differs from an access token as it does not allow the app to read FHIR resources.|
+| Scopes | `launch/patient` signifies that the app will use patient launch. `openid` specifies the use of the OpenID standard for authentication of user identity.`fhirUser` used with openid for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` are also requested resources.|
 | Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
 | Starting authorization FHIR.oath2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
-| Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR. This function is also used within index.html to read the requested resources and create an International Patient Summary.|
+| Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR.  `FHIR.oauth2.ready()` is also used within index.html to read the requested resources and create an International Patient Summary.|
 
 ### Library information
 
