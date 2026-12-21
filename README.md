@@ -242,7 +242,7 @@ The International Patient Summary reduces repeated data entry through removing t
 
 - Currently the patient's international patient summary is appears within the app. The app creates the health link and associated QR code for scanned access to the patient health summary.
 
-- Future improvements would further details of the patient summary such as including further date context and adding further details within the summary viewed within the app.
+- Future improvements to this feature would be to include further detail within the summary viewed within the app.
 
 ## Acknowledgements 
 
