@@ -2,11 +2,11 @@
 
 Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker 
 
-## ℹ️ Overview
+## Overview
 
 **My Medication Tracker** is a demo application created to help patients avoid missing a medication dose through helping them keep track of their taken medications on a daily and weekly basis.
 
-## 💡 Highlights
+## Highlights
 
 - My Medication Tracker is a patient facing SMART application which uses synthetic patient data.
 - The app uses a Patient Standalone Launch Mode.
@@ -14,14 +14,14 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 - The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources.
 - The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary with SMART Health Link.
 
-## 📌 Launch instructions
+## Launch instructions
 
 - The first URL to click in order to visit the app: https://lcruzsantiago.github.io/My-Medication-Tracker/
 - The app uses synthetic data from the SMART R4 FHIR sandbox, click the *Sign in* link, select a synthetic patient case, click *Login* and then *Approve* to use it in the app.
 - The app is patient facing and launches through using a patient standalone launch mode.
 - Reviewers may select any synthetic test patient case to review the app, no other values or settings are required.
   
-### ✅ Steps
+### Steps
 
 1. Click this link to enter My Medication Tracker: https://lcruzsantiago.github.io/My-Medication-Tracker/
 2. Click the Sign in button.
@@ -29,12 +29,12 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 4. Click Approve.
 5. If the synthetic patient which was selected had medications listed in the patient's EHR then the medication tracker will show a list of these medications.
    
-### 🎉 A successful launch
+### A successful launch
 
 A successful launch will show the selected patient's name at the top of the screen after logging in using a patient case from the SMART R4 sandbox. 
 
 
-## 📂 Files
+## Files
 
 | File | Purpose |
 | --- | --- |
@@ -240,9 +240,9 @@ The International Patient Summary reduces repeated data entry through removing t
 
 ### What currently works and future improvements 
 
-- Currently the patient's international patient summary is appears within the app. The app creates the health link and associated QR code for scanned access to the patient health summary.
+Currently the patient's international patient summary is appears within the app. The app creates the health link and associated QR code for scanned access to the patient health summary.
 
-- Future improvements to this feature would be to include further detail within the summary viewed within the app.
+Future improvements to this feature would be to include further detail within the summary viewed within the app.
 
 ## Acknowledgements 
 
@@ -256,7 +256,7 @@ This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *
 - [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
 - [Break the Code](https://info.hl7.org/break-the-code)
 - [Additional information on app launch and authorization](https://hl7.org/fhir/smart-app-launch/app-launch.html)
-- [Additional information on app launch used to explain opened and fhiruser scopes further](https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html)
+- [Additional information on app launch used to explain openid and fhiruser scopes further](https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html)
 
 
 
