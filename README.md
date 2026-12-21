@@ -252,7 +252,7 @@ This app was created during HL7’s *Break The Code* 2026 Fall Build Sequence. *
 
 
 ## References
-- [fhirclient](/https://docs.smarthealthit.org/client-js/)
+- [fhirclient](https://docs.smarthealthit.org/client-js/)
 - [Kill the Clipboard](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard)
 - [Break the Code](https://info.hl7.org/break-the-code)
 - [Additional information on app launch and authorization](https://hl7.org/fhir/smart-app-launch/app-launch.html)
