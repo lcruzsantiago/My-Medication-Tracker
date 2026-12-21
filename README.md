@@ -11,7 +11,7 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 - My Medication Tracker is a patient facing SMART application which uses synthetic patient data.
 - The app uses a Patient Standalone Launch Mode.
 - The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources.
-- The app requests the patient, AllergyIntolerance, Condition, Medication Request, Immunization, and Observation resources.
+- The app requests the patient, AllergyIntolerance, Condition, MedicationRequest, Immunization, and Observation resources.
 - The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary with SMART Health Link.
 
 ## Launch instructions
@@ -49,7 +49,7 @@ A successful launch will show the selected patient's name at the top of the scre
 
 ### App purpose
 
-The purpose of the app is to be a digital medication tracker which can help patient's manage taking daily and weekly medications. This app aims to provide one solution to the problem of a patient accidentally missing a medication dose through helping users remember which medications they have and have not taken.
+The purpose of the app is to be a digital medication tracker which can help patients manage taking daily and weekly medications. This app aims to provide one solution to the problem of a patient accidentally missing a medication dose through helping users remember which medications they have and have not taken.
 
 ### Intended User
 
@@ -178,12 +178,12 @@ The index.html page also uses a FHIR.oauth2.ready() function to obtain authoriza
 | Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID of the app. It differs from an access token as it does not allow the app to read FHIR resources.|
 | Scopes | `launch/patient` signifies that the app will use patient launch. `openid` specifies the use of the OpenID standard for authentication of user identity.`fhirUser` used with openid for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` are also requested resources.|
 | Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
-| Starting authorization FHIR.oath2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
+| Starting authorization FHIR.oauth2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
 | Completing authorization | `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR.  `FHIR.oauth2.ready()` is also used within index.html to read the requested resources and create an International Patient Summary.|
 
 ### Library information
 
-The app uses the SMART on FHIR JavaScript Library or [fhirclient](./https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
+The app uses the SMART on FHIR JavaScript Library or [fhirclient](https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
 
 ## Requirement 4: Accurate and understandable information
 
