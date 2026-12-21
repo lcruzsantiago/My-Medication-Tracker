@@ -226,19 +226,19 @@ In addition to the app's medication tracking function, it also creates an Intern
 
 This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patient's with the ability to share their health data with providers quickly and efficiently. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
-## Information it uses and shares
+### Information it uses and shares
 
  The app uses each requested FHIR resources: Patient, Condition, MedicationRequest, Immunizations, Observation, and AllergyIntolerance resources to create the international patient summary. 
 
-## How it works 
+### How it works 
 
 Once the user chooses to create their International Patient Summary a SMART Health Link and QR code are created. The patient's summary is hosted on the SMART Health Link Sandbox server for demo purposes. The user can then scan the QR code use the link to share the summary with a health care provider.
 
-## How it reduces repeated data entry 
+### How it reduces repeated data entry 
 
 The International Patient Summary reduces repeated data entry through removing the need for a patient to recreate their health history for each visited healthcare provider. Using the International Patient Summary, the user can quickly share their health summary with a healthcare provider and repeated data entry of a patient's health is not necessary.
 
-## What currently works and future improvements 
+### What currently works and future improvements 
 
 - Currently the patient's international patient summary is appears within the app. The app creates the health link and associated QR code for scanned access to the patient health summary.
 
