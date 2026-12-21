@@ -232,7 +232,7 @@ This summary supports CMS's *Kill the Clipboard* initiative which focuses on pro
 
 ### How it works 
 
-Once the user chooses to create their International Patient Summary a SMART Health Link and QR code are created. The patient's summary is hosted on the SMART Health Link Sandbox server for demo purposes. The user can then scan the QR code use the link to share the summary with a health care provider.
+Once the user chooses to create their International Patient Summary a SMART Health Link and QR code are created. The patient's summary is hosted on the SMART Health Link demo API for demo purposes. The user can then scan the QR code use the link to share the summary with a health care provider.
 
 ### How it reduces repeated data entry 
 
