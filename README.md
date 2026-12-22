@@ -219,7 +219,7 @@ The app exclusively uses synthetic patient data hosted on the SMART health IT sa
 
 ### How the app protects secrets
 
-The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's health summary is encrypted within the app before being posted in the SMART Health Link demo API once the user creates their health link. The app currently stores all medication history locally in the user's browser for demo purposes.
+The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's health summary is encrypted within the app before being posted in the SMART Health Link demo API once the user creates their health link. The app currently stores all medication history of synthetic patients locally in the user's browser for demo purposes.
 
 ### App implementation limitations
 
@@ -253,7 +253,7 @@ A created patient health summary reduces repeated data entry through removing th
 
 Currently a patient's created health summary can be viewed through the SMART Health Link or QR code within the app. 
 
-Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and validation of the patient's health summary with the HL7 IPS FHIR Implementation guide.
+Future improvements to this feature include adding further detail within the summary viewed within the app and enhancing readability of the patient's health summary.
 
 ## Acknowledgements 
 
