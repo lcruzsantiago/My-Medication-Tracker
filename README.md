@@ -228,7 +228,7 @@ What the app does not currently do:
 - Send medication reminders.
 - Import medication dosage frequency information.
 - Support personal use of the application.
-- Validate the created patient summary using the HL7 IPS Implementation guide.
+- Validate the created patient summary using the HL7 IPS FHIR Implementation guide.
 
 
 ## Requirement 6: “Kill the Clipboard” feature
@@ -253,7 +253,7 @@ A created patient health summary reduces repeated data entry through removing th
 
 Currently a patient's created health summary can be viewed through the SMART Health Link or QR code within the app. 
 
-Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and validation of the patient's health summary with the HL7 IPS Implementation guide.
+Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and validation of the patient's health summary with the HL7 IPS FHIR Implementation guide.
 
 ## Acknowledgements 
 
