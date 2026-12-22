@@ -12,7 +12,7 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 - The app uses a Patient Standalone Launch Mode.
 - The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources.
 - The app requests the patient, AllergyIntolerance, Condition, MedicationRequest, Immunization, and Observation resources.
-- The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary style summary with SMART Health Link.
+- The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary styled summary with SMART Health Link.
 
 ## Launch instructions
 
@@ -228,7 +228,7 @@ What the app does not currently do:
 - Send medication reminders.
 - Import medication dosage frequency information.
 - Support personal use of the application.
-- Validate the created patient summary using the HL7 IPS FHIR Implementation guide.
+- Validate the created patient summary as an International Patient Summary using the HL7 IPS FHIR Implementation guide.
 
 
 ## Requirement 6: “Kill the Clipboard” feature
