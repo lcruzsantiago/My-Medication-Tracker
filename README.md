@@ -85,11 +85,11 @@ The app requests these resources in the scope of the app's authorization request
 
 ### Relationships between app and requested resources 
 
-The app sends the authorization request with the defined scope. Each requested resource has a `.read` after the resource which shows that the app will only view the requested resources without editing them. 
+The app sends the authorization request with the defined scope. Each requested resource has a `.read` after the resource which allows the app to access the requested FHIR resources without the ability to edit them, delete them, or create new resources.
 
 ### App use of returned data
 
-The app requests resources in order to read the patient's name, read the patient's listed medications, and to create an International Health Summary. 
+The app requests resources in order to read the patient's name, read the patient's listed medications, and to create an International Patient Summary. 
 
 ## Requirement 3: SMART workflow and settings
 
@@ -154,10 +154,15 @@ The index.html page also uses a FHIR.oauth2.ready() function to obtain authoriza
 
 
 ```js
-      function loadSummary(client) {
+            function loadSummary(client) {
       var id = client.patient.id;
       return Promise.all([
-        client.patient.read(), 
+        client.patient.read(),
+        search(client, "Condition", id),
+        search(client, "AllergyIntolerance", id),
+        search(client, "MedicationRequest", id),
+        search(client, "Immunization", id),
+        search(client, "Observation", id)
  ```
 
 ```js
@@ -167,16 +172,18 @@ The index.html page also uses a FHIR.oauth2.ready() function to obtain authoriza
 ```
 
 
+
+
 ### Diagram 
 
 ![Diagram of My_Medication_Tracker_SMART_Workflow_steps](https://github.com/user-attachments/files/36577487/My_Medication_Tracker_SMART_Workflow_Diagram.pdf)
 
 | Component | Explanation |
 | --- | --- |
-| Launch type | My Medication Tracker uses the patient standalone launch flow. It starts with `FHIR.oauth2.authorize()`. Server information comes from the code starting with  ```js var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" ``` and launch context come from the code starting with `var launchOptions = [ 3, "", "", "AUTO",`|
-|FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. The following code within the authorization request communicates with the server that it is a patient launch (launch/patient),  `scope: "launch/patient openid fhirUser`|
+| Launch type | My Medication Tracker uses the patient standalone launch flow. It starts with `FHIR.oauth2.authorize()`. Server information comes from the code starting with  ```js var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" ``` and the code starting with`var launchOptions = [ 3, "", "", "AUTO",` defines the launch as a patient launch|
+|FHIR server base URL (iss)| The FHIR server the app uses is the SMART Health IT R4 sandbox. The app discovers the server's authorization configuration through specifying the launch as a patient launch identifying the iss within  `launch.html `. |
 | Client ID | The client ID is `"my_web_app"`. It differs from a client secret as it is a public ID of the app. It differs from an access token as it does not allow the app to read FHIR resources.|
-| Scopes | `launch/patient` requests that the launch use patient context. `openid` requests the use of the OpenID standard for authentication of user identity.`fhirUser` is used with `openid` to request for user information to be represented in FHIR resources. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` are also requested resources.|
+| Scopes | `launch/patient` requests that the launch use patient context. `openid` requests the use of the OpenID standard for authentication of user identity.`fhirUser` is used with `openid` to request the patient's information represented with a FHIR resource. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` are also requested resources.|
 | Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
 | Starting authorization FHIR.oauth2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
 | Completing authorization | In `home.html` `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR.  `FHIR.oauth2.ready()` is also used within index.html to read the requested resources and create an International Patient Summary.|
@@ -212,7 +219,7 @@ The app exclusively uses synthetic patient data hosted on the SMART health IT sa
 
 ### How the app protects secrets
 
-The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's SMART Health link is encrypted within the app before being posted in the SMART Health Link demo API. The app currently stores all medication history locally in browser for demo purposes.
+The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's International Patient Summary is encrypted within the app before being posted in the SMART Health Link demo API. The app currently stores all medication history locally in the user's browser for demo purposes.
 
 ### App implementation limitations
 
@@ -226,11 +233,11 @@ What the app does not currently do:
 
 In addition to the app's medication tracking function, it also creates an International Patient Summary which can be viewed through a SMART health link and QR code. 
 
-This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patient's with the ability to share their health data with providers quickly and efficiently. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
+This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patients with the ability to share their health data with providers quickly and efficiently. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
 ### Information it uses and shares
 
- The app uses each requested FHIR resources: Patient, Condition, MedicationRequest, Immunizations, Observation, and AllergyIntolerance resources to create the international patient summary. 
+ The app uses each requested FHIR resources: Patient, Condition, MedicationRequest, Immunizations, Observation, and AllergyIntolerance resources to create the International Patient Summary. 
 
 ### How it works 
 
@@ -244,7 +251,7 @@ The International Patient Summary reduces repeated data entry through removing t
 
 Currently the patient's International Patient Summary can be viewed through the SMART Health Link or QR code within the app. 
 
-Future improvements to this feature are to include add further detail within the summary viewed within the app and enhance readability.
+Future improvements to this feature include adding further detail within the summary viewed within the app and enhancing readability.
 
 ## Acknowledgements 
 
