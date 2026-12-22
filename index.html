@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
  
-  <!-- CSS styling for elements -->
+  <!-- CSS styling for page elements -->
   
   <style>
     :root {
@@ -234,18 +234,18 @@
 <body>
   <main>
 
-    <!--Text of first page viewed by user -->
+  <!--Text of first page viewed by user -->
     
     <h1>My Medication Tracker</h1>
     <section id="signed-out">
       <p>
-        Welcome to <b>My Medication Tracker</b>! Click <b>Sign in</b> below to access your medications and get
-        started. This app can also create an International Patient Summary which can be viewed through a SMART Health Link.
+        Welcome to <b>My Medication Tracker</b>! Click <b>Sign in</b> below to access medication list from patient record and get
+        started. This app can also create an patient health summary which can be viewed through a SMART Health Link.
       </p>
-        <p>Sign in links to SMART Health IT sandbox to access synthetic patient records for demo purposes. </p>
+        <p> <b>Sign in</b> links to the SMART Health IT sandbox to access synthetic patient records for demo purposes.</p>
       <ul>
 
-    <!-- Link to launch page -->
+   <!-- Link to launch page -->
         
         <li><a href="./launch.html">Sign in</a></li>
         
@@ -256,7 +256,7 @@
 
     <section id="record" hidden>
       <p class="summary-notice">
-      <em>Dates are shown when available and may refer to different events. Some details may be omitted here. Click <b>Create health link</b> below to view your complete International Patient Summary.</em>
+      <em>Dates are shown when available and may refer to different events. Some details may be omitted here. Click <b>Create health link</b> below to view your patient health summary with further detail.</em>
       </p>
       <section class="card-section">
         <h2>Patient</h2>
@@ -303,13 +303,13 @@
   </main>
   <script>
 
-    // View page URL and check authorization
+  // View page URL and check authorization
     
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
 
-  // Exchange authorization code for access token and show summary
+  // Ensure authentication and show summary
 
     FHIR.oauth2.ready()
       .then(loadSummary)
@@ -458,7 +458,7 @@
       var payload = {
         url: "https://api.vaxx.link/api/shl/" + shl.id,
         key: key,
-        label: "International Patient Summary"
+        label: "Patient Summary"
       };
       var shlink = "shlink:/" + base64url(JSON.stringify(payload));
       var viewer = "https://viewer.tcpdev.org/shlink.html#" + shlink;
@@ -498,7 +498,7 @@
         type: loinc("60591-5", "Patient summary Document"),
         subject: { reference: "urn:uuid:" + patient.id },
         date: new Date().toISOString(),
-        title: "International Patient Summary",
+        title: "Patient Summary",
         author: [{ display: "SMART Patient App" }],
         section: [
           section("Problems", "11450-4", problems),
