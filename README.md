@@ -12,7 +12,7 @@ Link to app repository: https://github.com/lcruzsantiago/My-Medication-Tracker
 - The app uses a Patient Standalone Launch Mode.
 - The app uses the SMART Health IT R4 sandbox as a server which provides demo patient resources.
 - The app requests the patient, AllergyIntolerance, Condition, MedicationRequest, Immunization, and Observation resources.
-- The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary (IPS) with SMART Health Link.
+- The app uses the authorized resources in order to allow patients to view their medications and create an International Patient Summary style summary with SMART Health Link.
 
 ## Launch instructions
 
@@ -38,7 +38,7 @@ A successful launch will show the selected patient's name at the top of the scre
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The first page of the App. Shows an International Patient Summary and can create a SMART Health Link. |
+| `index.html` | The first page of the App. Shows a patient summary and can create a SMART Health Link. |
 |`home.html`|  Medication tracker and schedule. Also the page OAuth redirects to.|
 | `launch.html` | Initiates patient standalone launch through calling `FHIR.oauth2.authorize()`. |
 | `.nojekyll` | Serves the files as-is on GitHub Pages. |
@@ -89,7 +89,7 @@ The app sends the authorization request with the defined scope. Each requested r
 
 ### App use of returned data
 
-The app requests resources in order to read the patient's name, read the patient's listed medications, and to create an International Patient Summary. 
+The app requests resources in order to read the patient's name, read the patient's listed medications, and to create an patient summary.
 
 ## Requirement 3: SMART workflow and settings
 
@@ -150,7 +150,7 @@ This code also sends the information needed for the app's authorization request,
         return client.patient.read()
   ```
 
-The index.html page also uses a FHIR.oauth2.ready() function to obtain authorization. `loadSummary()` and `showSummary()` are used to read the Patient, Conditions, Allergies, MedicationRequest, Immunizations and Observations resources and display it to the user. The app can then use these resources to create an encrypted International Patient Health Summary with QR code and health link:
+The index.html page also uses a FHIR.oauth2.ready() function to obtain authorization. `loadSummary()` and `showSummary()` are used to read the Patient, Conditions, Allergies, MedicationRequest, Immunizations and Observations resources and display it to the user. The app can then use these resources to create an encrypted patient health summary with QR code and health link:
 
 
 ```js
@@ -186,9 +186,9 @@ The index.html page also uses a FHIR.oauth2.ready() function to obtain authoriza
 | Scopes | `launch/patient` requests that the launch use patient context. `openid` requests the use of the OpenID standard for authentication of user identity.`fhirUser` is used with `openid` to request the patient's information represented with a FHIR resource. `patient/Patient.read` requests to read patient resource`patient/AllergyIntolerance.read` `patient/Condition.read` `patient/MedicationRequest.read` `patient/Immunization.read` and `patient/Observation.read` are also requested resources.|
 | Redirect URI | The redirect URI is `home.html`. The link to this page is: https://lcruzsantiago.github.io/My-Medication-Tracker/home.html. This URL must match the URI specified in the authorization request as the server must have a valid address to redirect to. If the server did not have a valid redirect address the app would not function.|
 | Starting authorization FHIR.oauth2.authorize() | This function within `launch.html` begins the authorization process through sending an authorization request. |
-| Completing authorization | In `home.html` `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR.  `FHIR.oauth2.ready()` is also used within index.html to read the requested resources and create an International Patient Summary.|
+| Completing authorization | In `home.html` `FHIR.oauth2.ready()` completes the authorization workflow through exchanging the authorization code provided after redirect for an access token to read resources from patient's EHR.  `FHIR.oauth2.ready()` is also used within index.html to read the requested resources and create a patient summary.|
 
-### Library information
+### Library informatio
 
 The app uses the SMART on FHIR JavaScript Library or [fhirclient](https://docs.smarthealthit.org/client-js/) library which is used for functions such as the ` FHIR.oauth2.authorize() ` function. 
 
@@ -219,7 +219,7 @@ The app exclusively uses synthetic patient data hosted on the SMART health IT sa
 
 ### How the app protects secrets
 
-The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's International Patient Summary is encrypted within the app before being posted in the SMART Health Link demo API. The app currently stores all medication history locally in the user's browser for demo purposes.
+The app does not currently handle any patient data which is not from the SMART health IT sandbox. The app uses SMART on FHIR for authentication and authorization of data which also ensures that the app does not receive a patient's password or login information to their EHR. The patient's health summary is encrypted within the app before being posted in the SMART Health Link demo API once the user creates their health link. The app currently stores all medication history locally in the user's browser for demo purposes.
 
 ### App implementation limitations
 
@@ -228,31 +228,32 @@ What the app does not currently do:
 - Send medication reminders.
 - Import medication dosage frequency information.
 - Support personal use of the application.
-- Validate the created International Patient Summary using FHIR R4 specification or HL7 IPS Implementation guide.
+- Validate the created patient summary using the HL7 IPS Implementation guide.
+
 
 ## Requirement 6: “Kill the Clipboard” feature
 
-In addition to the app's medication tracking function, it also creates an International Patient Summary which can be viewed through a SMART health link and QR code. 
+In addition to the app's medication tracking function, it also creates an patient summary which can be viewed through a SMART health link and QR code. 
 
 This summary supports CMS's *Kill the Clipboard* initiative which focuses on providing patients with the ability to share their health data with providers quickly and efficiently. You can read more about CMS's Kill the Clipboard initiative [here](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard).
 
 ### Information it uses and shares
 
- The app uses each requested FHIR resources: Patient, Condition, MedicationRequest, Immunizations, Observation, and AllergyIntolerance resources to create the International Patient Summary. 
+ The app uses each requested FHIR resources: Patient, Condition, MedicationRequest, Immunizations, Observation, and AllergyIntolerance resources to create the patient's health summary. 
 
 ### How it works 
 
-Once the user chooses to create their International Patient Summary a SMART Health Link and QR code are created. The patient's summary is hosted on the SMART Health Link demo API for demo purposes. The user can then scan the QR code or use the link to share the IPS with a healthcare provider.
+Once the user chooses to create their SMART Health Link a SMART Health Link and QR code are created. The patient's summary is hosted on the SMART Health Link demo API for demo purposes. The user can then scan the QR code or use the link to share the health summary with a healthcare provider.
 
 ### How it reduces repeated data entry 
 
-The International Patient Summary reduces repeated data entry through removing the need for a patient to enter their health history for each visited healthcare provider as it allows the user to quickly share their IPS with a healthcare provider through scanning the QR code created by the app. 
+A created patient health summary reduces repeated data entry through removing the need for a patient to enter their health history for each visited healthcare provider as it allows the user to quickly share their health summary with a healthcare provider through scanning the QR code created by the app. 
 
 ### What currently works and future improvements 
 
-Currently the patient's International Patient Summary can be viewed through the SMART Health Link or QR code within the app. 
+Currently a patient's created health summary can be viewed through the SMART Health Link or QR code within the app. 
 
-Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and ensuring validation of the summary with the FHIR R4 specification and HL7 IPS Implementation guide.
+Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and validation of the patient's health summary with the HL7 IPS Implementation guide.
 
 ## Acknowledgements 
 
