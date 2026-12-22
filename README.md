@@ -228,6 +228,7 @@ What the app does not currently do:
 - Send medication reminders.
 - Import medication dosage frequency information.
 - Support personal use of the application.
+- Validate the created International Patient Summary using FHIR R4 specification or HL7 IPS Implementation guide.
 
 ## Requirement 6: “Kill the Clipboard” feature
 
@@ -251,7 +252,7 @@ The International Patient Summary reduces repeated data entry through removing t
 
 Currently the patient's International Patient Summary can be viewed through the SMART Health Link or QR code within the app. 
 
-Future improvements to this feature include adding further detail within the summary viewed within the app and enhancing readability.
+Future improvements to this feature include adding further detail within the summary viewed within the app, enhancing readability, and ensuring validation of the summary with the FHIR R4 specification and HL7 IPS Implementation guide.
 
 ## Acknowledgements 
 
